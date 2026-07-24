@@ -3,1475 +3,700 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Akuntansi Biaya — Materi UTS Minggu 1–7</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Latihan Soal — Akuntansi Keuangan Menengah 1</title>
 <style>
-  :root {
-    --ink: #1a1a2e;
-    --paper: #faf8f3;
-    --accent: #c84b31;
-    --accent2: #2d6a4f;
-    --gold: #e9c46a;
-    --muted: #8a8a9a;
-    --card-bg: #ffffff;
-    --border: #e0ddd5;
-    --correct: #2d6a4f;
-    --wrong: #c84b31;
-    --neutral: #6b6b7a;
+  :root{
+    --paper:#f2ede1;
+    --paper-line:#c9d9c6;
+    --ledger-green:#1f4d3d;
+    --ledger-green-dark:#123329;
+    --ink:#2b2b26;
+    --ink-soft:#5c584e;
+    --rule:#b9c9b6;
+    --stamp-red:#a1332a;
+    --stamp-green:#2f6b46;
+    --gold:#a9812f;
+    --card-bg:#faf7ee;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      repeating-linear-gradient(var(--paper) 0px, var(--paper) 27px, var(--paper-line) 28px),
+      var(--paper);
+    font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    color:var(--ink);
+    min-height:100vh;
+  }
+  .margin-rule{
+    position:fixed;
+    top:0; bottom:0; left:64px;
+    width:2px;
+    background:var(--stamp-red);
+    opacity:.35;
+    z-index:0;
+  }
+  @media (max-width:700px){ .margin-rule{ left:34px; } }
+
+  header{
+    position:relative;
+    z-index:1;
+    padding:56px 24px 32px 88px;
+    max-width:920px;
+    margin:0 auto;
+  }
+  @media (max-width:700px){ header{ padding:40px 20px 24px 50px; } }
+
+  .eyebrow{
+    font-family: "Courier New", monospace;
+    letter-spacing:.22em;
+    font-size:11.5px;
+    color:var(--ledger-green);
+    text-transform:uppercase;
+    border:1px solid var(--ledger-green);
+    display:inline-block;
+    padding:4px 10px;
+    background:rgba(31,77,61,.06);
+  }
+  h1{
+    font-size:clamp(28px,5vw,46px);
+    line-height:1.08;
+    margin:18px 0 6px;
+    color:var(--ledger-green-dark);
+    font-weight:700;
+    letter-spacing:-.01em;
+  }
+  .subtitle{
+    color:var(--ink-soft);
+    font-size:16px;
+    max-width:60ch;
+    line-height:1.5;
+  }
+  .meta-strip{
+    margin-top:22px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+  }
+  .meta-strip div{
+    flex:1 1 140px;
+    padding:10px 14px;
+    border-right:1px solid var(--rule);
+    font-family:"Courier New", monospace;
+    font-size:12.5px;
+  }
+  .meta-strip div:last-child{border-right:none;}
+  .meta-strip span{display:block; color:var(--ink-soft); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:3px;}
+  .meta-strip b{color:var(--ledger-green-dark); font-size:14px;}
+
+  main{
+    position:relative;
+    z-index:1;
+    max-width:920px;
+    margin:0 auto;
+    padding:8px 24px 40px 88px;
+  }
+  @media (max-width:700px){ main{ padding:8px 20px 40px 50px; } }
+
+  .scoreboard{
+    position:sticky;
+    top:0;
+    z-index:5;
+    background:var(--paper);
+    padding:14px 0 14px 0;
+    margin-bottom:8px;
+    border-bottom:2px solid var(--ledger-green-dark);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+    backdrop-filter: blur(1px);
+  }
+  .scoreboard .tally{
+    font-family:"Courier New", monospace;
+    font-size:14px;
+    color:var(--ledger-green-dark);
+  }
+  .scoreboard .tally b{ font-size:20px; }
+  .btnrow{ display:flex; gap:8px; }
+  .btn{
+    font-family:"Courier New", monospace;
+    font-size:12px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    background:var(--ledger-green);
+    color:var(--paper);
+    border:none;
+    padding:9px 14px;
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  .btn:hover{ background:var(--ledger-green-dark); }
+  .btn.secondary{
+    background:transparent;
+    color:var(--ledger-green-dark);
+    border:1px solid var(--ledger-green-dark);
+  }
+  .btn.secondary:hover{ background:rgba(31,77,61,.08); }
+
+  .question{
+    background:var(--card-bg);
+    border:1px solid var(--rule);
+    border-left:3px solid var(--ledger-green);
+    margin:20px 0;
+    padding:22px 22px 20px;
+    position:relative;
+    box-shadow: 2px 3px 0 rgba(31,77,61,.05);
+  }
+  .qnum{
+    font-family:"Courier New", monospace;
+    font-size:12px;
+    color:var(--gold);
+    letter-spacing:.1em;
+    margin-bottom:6px;
+  }
+  .qtext{
+    font-size:16.5px;
+    line-height:1.55;
+    color:var(--ink);
+    white-space:pre-line;
+  }
+  .qtext i{ color:var(--ink-soft); }
+
+  .options{
+    margin-top:16px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .option{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:10px 12px;
+    border:1px solid var(--rule);
+    background:var(--paper);
+    cursor:pointer;
+    font-size:15px;
+    line-height:1.45;
+    transition:background .12s ease, border-color .12s ease;
+  }
+  .option:hover{ border-color:var(--ledger-green); background:#fdfcf7; }
+  .option .letter{
+    font-family:"Courier New", monospace;
+    font-weight:700;
+    color:var(--ledger-green-dark);
+    border:1px solid var(--ledger-green-dark);
+    width:22px; height:22px;
+    min-width:22px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:12.5px;
+    background:rgba(31,77,61,.05);
+  }
+  .option.disabled{ cursor:default; }
+  .option.correct{
+    border-color:var(--stamp-green);
+    background:rgba(47,107,70,.13);
+  }
+  .option.correct .letter{ background:var(--stamp-green); color:#fff; border-color:var(--stamp-green); }
+  .option.wrong{
+    border-color:var(--stamp-red);
+    background:rgba(161,51,42,.10);
+  }
+  .option.wrong .letter{ background:var(--stamp-red); color:#fff; border-color:var(--stamp-red); }
+
+  .result-row{
+    margin-top:14px;
+    display:none;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .stamp{
+    font-family:"Courier New", monospace;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    padding:6px 12px;
+    border:2px solid;
+    transform:rotate(-3deg);
+    display:inline-block;
+  }
+  .stamp.benar{ color:var(--stamp-green); border-color:var(--stamp-green); }
+  .stamp.salah{ color:var(--stamp-red); border-color:var(--stamp-red); }
+  .explain{
+    font-size:14px;
+    color:var(--ink-soft);
+    line-height:1.5;
+    border-left:2px solid var(--gold);
+    padding-left:10px;
+    flex:1 1 320px;
+    display:none;
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  footer{
+    max-width:920px;
+    margin:0 auto;
+    padding:20px 24px 60px 88px;
+    color:var(--ink-soft);
+    font-size:13px;
+    font-family:"Courier New", monospace;
+  }
+  @media (max-width:700px){ footer{ padding:20px 20px 60px 50px; } }
 
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--paper);
-    color: var(--ink);
-    line-height: 1.7;
-    min-height: 100vh;
+  .final-banner{
+    display:none;
+    margin:26px 0;
+    padding:26px;
+    background:var(--ledger-green-dark);
+    color:var(--paper);
+    text-align:center;
+    position:relative;
   }
-
-  /* ── HEADER ── */
-  header {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 3rem 2rem 2.5rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  header::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(
-      45deg,
-      transparent,
-      transparent 30px,
-      rgba(233,196,106,0.04) 30px,
-      rgba(233,196,106,0.04) 31px
-    );
-  }
-  header .badge {
-    display: inline-block;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    color: var(--gold);
-    border: 1px solid var(--gold);
-    padding: 0.3rem 1rem;
-    border-radius: 2px;
-    margin-bottom: 1.2rem;
-    position: relative;
-  }
-  header h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 5vw, 3.2rem);
-    font-weight: 900;
-    line-height: 1.1;
-    position: relative;
-    margin-bottom: 0.6rem;
-  }
-  header h1 span { color: var(--gold); }
-  header p {
-    color: rgba(250,248,243,0.65);
-    font-size: 0.95rem;
-    position: relative;
-  }
-
-  /* ── NAV ── */
-  nav {
-    background: var(--card-bg);
-    border-bottom: 2px solid var(--ink);
-    padding: 0 2rem;
-    display: flex;
-    gap: 0;
-    overflow-x: auto;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    scrollbar-width: none;
-  }
-  nav::-webkit-scrollbar { display: none; }
-  nav button {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: var(--muted);
-    background: none;
-    border: none;
-    border-bottom: 3px solid transparent;
-    padding: 1rem 1.1rem;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.2s;
-    letter-spacing: 0.02em;
-  }
-  nav button:hover { color: var(--ink); }
-  nav button.active {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-    font-weight: 600;
-  }
-
-  /* ── LAYOUT ── */
-  main {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 2.5rem 1.5rem 5rem;
-  }
-
-  /* ── SECTIONS ── */
-  .section { display: none; animation: fadeUp 0.35s ease; }
-  .section.active { display: block; }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(14px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ── WEEK CARD ── */
-  .week-header {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-    padding-bottom: 0.8rem;
-    border-bottom: 2px solid var(--ink);
-  }
-  .week-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 3.5rem;
-    font-weight: 900;
-    color: var(--accent);
-    line-height: 1;
-  }
-  .week-title-block h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.4rem;
-    font-weight: 700;
-  }
-  .week-title-block .cpmk-tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.72rem;
-    color: var(--muted);
-    letter-spacing: 0.08em;
-  }
-
-  .content-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 1.8rem;
-    margin-bottom: 1.4rem;
-  }
-  .content-card h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-  .content-card h3::before {
-    content: '';
-    display: inline-block;
-    width: 4px;
-    height: 1.1em;
-    background: var(--accent);
-    border-radius: 2px;
-    flex-shrink: 0;
-  }
-  .content-card p { font-size: 0.93rem; margin-bottom: 0.6rem; color: #333; }
-  .content-card ul { padding-left: 1.2rem; }
-  .content-card li { font-size: 0.93rem; margin-bottom: 0.4rem; color: #333; }
-
-  .formula-box {
-    background: var(--ink);
-    color: var(--gold);
-    border-radius: 6px;
-    padding: 1.2rem 1.5rem;
-    margin: 1rem 0;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.88rem;
-    line-height: 1.8;
-  }
-  .formula-box .label {
-    color: rgba(233,196,106,0.5);
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    display: block;
-    margin-bottom: 0.3rem;
-  }
-
-  .table-wrap { overflow-x: auto; margin: 1rem 0; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-  th {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 0.6rem 0.9rem;
-    text-align: left;
-    font-weight: 500;
-    font-size: 0.8rem;
-    letter-spacing: 0.04em;
-  }
-  td { padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--border); }
-  tr:nth-child(even) td { background: rgba(0,0,0,0.02); }
-  tr:last-child td { border-bottom: none; }
-
-  .key-concept {
-    background: linear-gradient(135deg, #fff9ec, #fff);
-    border-left: 4px solid var(--gold);
-    padding: 1rem 1.2rem;
-    border-radius: 0 6px 6px 0;
-    margin: 0.8rem 0;
-    font-size: 0.91rem;
-  }
-  .key-concept strong { color: var(--accent); }
-
-  /* ── QUIZ ── */
-  .quiz-intro {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 2rem;
-    border-radius: 8px;
-    margin-bottom: 2rem;
-    text-align: center;
-  }
-  .quiz-intro h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.8rem;
-    margin-bottom: 0.5rem;
-  }
-  .quiz-intro p { color: rgba(250,248,243,0.7); font-size: 0.9rem; }
-
-  .quiz-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    margin-bottom: 2rem;
-  }
-  .stat-box {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 1rem;
-    text-align: center;
-  }
-  .stat-box .num {
-    font-family: 'Playfair Display', serif;
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--accent);
-  }
-  .stat-box .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
-
-  .question-block {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1.5rem;
-    margin-bottom: 1.2rem;
-    transition: border-color 0.2s;
-  }
-  .question-block.answered-correct { border-color: var(--correct); }
-  .question-block.answered-wrong { border-color: var(--wrong); }
-
-  .q-meta {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 0.8rem;
-    align-items: center;
-  }
-  .q-num {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.72rem;
-    background: var(--ink);
-    color: var(--gold);
-    padding: 0.2rem 0.5rem;
-    border-radius: 3px;
-    letter-spacing: 0.05em;
-  }
-  .q-week {
-    font-size: 0.72rem;
-    color: var(--muted);
-    font-family: 'DM Mono', monospace;
-  }
-  .q-text {
-    font-size: 0.95rem;
-    font-weight: 500;
-    margin-bottom: 1rem;
-    line-height: 1.6;
-  }
-  .options { display: flex; flex-direction: column; gap: 0.5rem; }
-  .option-btn {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.7rem;
-    padding: 0.7rem 1rem;
-    border: 1.5px solid var(--border);
-    border-radius: 6px;
-    background: var(--paper);
-    cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.88rem;
-    text-align: left;
-    transition: all 0.18s;
-    line-height: 1.5;
-  }
-  .option-btn:hover:not(:disabled) {
-    border-color: var(--ink);
-    background: #f5f3ee;
-  }
-  .option-btn .opt-letter {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.75rem;
-    font-weight: 600;
-    min-width: 22px;
-    color: var(--muted);
-    padding-top: 1px;
-  }
-  .option-btn.correct {
-    background: #e8f5e9;
-    border-color: var(--correct);
-    color: var(--correct);
-  }
-  .option-btn.correct .opt-letter { color: var(--correct); }
-  .option-btn.wrong {
-    background: #fdecea;
-    border-color: var(--wrong);
-    color: var(--wrong);
-  }
-  .option-btn.wrong .opt-letter { color: var(--wrong); }
-  .option-btn:disabled { cursor: default; }
-
-  .explanation {
-    display: none;
-    margin-top: 1rem;
-    padding: 0.9rem 1rem;
-    background: #f0f7f4;
-    border-left: 3px solid var(--correct);
-    border-radius: 0 6px 6px 0;
-    font-size: 0.87rem;
-    line-height: 1.6;
-    color: #1a3a2a;
-  }
-  .explanation.show { display: block; }
-  .explanation.wrong-exp {
-    background: #fef5f4;
-    border-left-color: var(--wrong);
-    color: #3a1a1a;
-  }
-
-  /* ── SCORE DISPLAY ── */
-  #score-display {
-    display: none;
-    background: var(--ink);
-    color: var(--paper);
-    border-radius: 10px;
-    padding: 2.5rem;
-    text-align: center;
-    margin-top: 2rem;
-  }
-  #score-display h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 2rem;
-    margin-bottom: 0.5rem;
-  }
-  #score-display .score-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 4rem;
-    font-weight: 900;
-    color: var(--gold);
-  }
-  #score-display p { color: rgba(250,248,243,0.7); margin-top: 0.5rem; }
-  .btn-reset {
-    margin-top: 1.5rem;
-    padding: 0.75rem 2rem;
-    background: var(--accent);
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    letter-spacing: 0.04em;
-    transition: background 0.2s;
-  }
-  .btn-reset:hover { background: #a83a22; }
-
-  .btn-submit {
-    display: block;
-    width: 100%;
-    padding: 1rem;
-    background: var(--accent);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    letter-spacing: 0.04em;
-    margin-top: 1.5rem;
-    transition: background 0.2s;
-  }
-  .btn-submit:hover { background: #a83a22; }
-
-  /* ── ESSAY SECTION ── */
-  .essay-block {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1.8rem;
-    margin-bottom: 1.5rem;
-  }
-  .essay-num {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.72rem;
-    background: var(--accent2);
-    color: white;
-    padding: 0.25rem 0.6rem;
-    border-radius: 3px;
-    display: inline-block;
-    margin-bottom: 0.8rem;
-    letter-spacing: 0.06em;
-  }
-  .essay-q {
-    font-size: 1rem;
-    font-weight: 500;
-    margin-bottom: 1rem;
-    line-height: 1.6;
-  }
-  .essay-hint {
-    font-size: 0.82rem;
-    color: var(--muted);
-    font-style: italic;
-    margin-bottom: 0.8rem;
-  }
-  .essay-answer {
-    background: #f7faf9;
-    border: 1px solid #c8e6c9;
-    border-radius: 6px;
-    padding: 1.2rem;
-    font-size: 0.88rem;
-    line-height: 1.7;
-    color: #1a3a2a;
-    display: none;
-  }
-  .essay-answer.show { display: block; }
-  .essay-answer h4 {
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    color: var(--accent2);
-    font-family: 'DM Mono', monospace;
-    margin-bottom: 0.6rem;
-  }
-  .btn-toggle {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--accent2);
-    background: none;
-    border: 1.5px solid var(--accent2);
-    border-radius: 5px;
-    padding: 0.4rem 0.9rem;
-    cursor: pointer;
-    transition: all 0.2s;
-    letter-spacing: 0.03em;
-  }
-  .btn-toggle:hover { background: var(--accent2); color: white; }
-
-  /* progress bar */
-  .progress-bar-wrap {
-    background: var(--border);
-    border-radius: 4px;
-    height: 6px;
-    margin: 1rem 0 2rem;
-  }
-  .progress-bar {
-    height: 6px;
-    background: var(--accent);
-    border-radius: 4px;
-    width: 0%;
-    transition: width 0.4s ease;
-  }
-
-  /* week pills in overview */
-  .week-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 2rem;
-  }
-  .week-pill {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 0.4rem 0.9rem;
-    font-size: 0.82rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .week-pill:hover { background: var(--ink); color: var(--paper); }
-  .week-pill .dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-    flex-shrink: 0;
-  }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 600px) {
-    .quiz-stats { grid-template-columns: repeat(3, 1fr); }
-    .week-num { font-size: 2.5rem; }
-  }
+  .final-banner h2{ margin:0 0 6px; font-size:26px; }
+  .final-banner p{ margin:0; font-family:"Courier New", monospace; font-size:14px; opacity:.85; }
 </style>
 </head>
 <body>
 
+<div class="margin-rule"></div>
+
 <header>
-  <div class="badge">VAK-201 · AKUNTANSI BIAYA · UII</div>
-  <h1>Materi UTS<br><span>Minggu 1 – 7</span></h1>
-  <p>Akuntansi Biaya · Semester 2 · Akuntansi Perpajakan</p>
+  <span class="eyebrow">Buku Latihan · Close Book Simulation</span>
+  <h1>Akuntansi Keuangan Menengah 1</h1>
+  <p class="subtitle">25 soal pilihan ganda dari kisi-kisi UAS Genap — rekonsiliasi bank, piutang, wesel tagih, persediaan, dan aset biologis. Pilih jawabanmu, jawaban benar akan langsung ditandai.</p>
+  <div class="meta-strip">
+    <div><span>Mata Kuliah</span><b>AKM 1 — Kelas E</b></div>
+    <div><span>Cakupan</span><b>Bab 1–8 (No. 134–140)</b></div>
+    <div><span>Jumlah Soal</span><b>25 Soal</b></div>
+    <div><span>Sifat</span><b>Latihan Mandiri</b></div>
+  </div>
 </header>
 
-<nav id="main-nav">
-  <button class="active" onclick="showTab('overview')">Ringkasan</button>
-  <button onclick="showTab('w1')">M1 · Manager & Akuntansi</button>
-  <button onclick="showTab('w2')">M2 · Konsep Biaya</button>
-  <button onclick="showTab('w3')">M3 · Perilaku Kos</button>
-  <button onclick="showTab('w4')">M4 · Job Order Costing</button>
-  <button onclick="showTab('w5')">M5 · Process Costing</button>
-  <button onclick="showTab('w6')">M6 · Process Costing (Lanj.)</button>
-  <button onclick="showTab('w7')">M7 · Barang Rusak & Sisa</button>
-  <button onclick="showTab('quiz')">Latihan Pilihan Ganda</button>
-  <button onclick="showTab('essay')">Soal Essay</button>
-</nav>
-
 <main>
-
-<!-- ════════════════════════════════════
-     OVERVIEW
-════════════════════════════════════ -->
-<div id="tab-overview" class="section active">
-  <div class="content-card">
-    <h3>Tentang Materi UTS Ini</h3>
-    <p>Modul belajar mandiri ini mencakup <strong>7 minggu pertama</strong> mata kuliah Akuntansi Biaya (VAK-201) sebagai persiapan Ujian Tengah Semester. Setiap minggu dilengkapi ringkasan materi, rumus kunci, dan contoh konseptual.</p>
-    <p style="margin-top:0.8rem">Di bagian <strong>Latihan Pilihan Ganda</strong> tersedia <strong>30 soal</strong> dengan jawaban & pembahasan. Di bagian <strong>Soal Essay</strong> tersedia <strong>7 soal</strong> beserta panduan jawaban.</p>
-  </div>
-
-  <div class="week-pills">
-    <div class="week-pill" onclick="showTab('w1')"><span class="dot"></span>M1 · The Manager & Management Accounting</div>
-    <div class="week-pill" onclick="showTab('w2')"><span class="dot"></span>M2 · Konsep & Pengantar Biaya</div>
-    <div class="week-pill" onclick="showTab('w3')"><span class="dot"></span>M3 · Perilaku Kos</div>
-    <div class="week-pill" onclick="showTab('w4')"><span class="dot"></span>M4 · Job Order Costing</div>
-    <div class="week-pill" onclick="showTab('w5')"><span class="dot"></span>M5 · Process Costing (Awal)</div>
-    <div class="week-pill" onclick="showTab('w6')"><span class="dot"></span>M6 · Process Costing (Lanjutan)</div>
-    <div class="week-pill" onclick="showTab('w7')"><span class="dot"></span>M7 · Barang Rusak & Sisa Bahan</div>
-  </div>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr><th>Minggu</th><th>Topik</th><th>CPMK</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>1</td><td>The Manager and Management Accounting</td><td>CPMK01</td></tr>
-        <tr><td>2</td><td>Pengantar Kos, Konsep Biaya, dan Akuntansi Biaya</td><td>CPMK02, 05</td></tr>
-        <tr><td>3</td><td>Menentukan Perilaku Kos</td><td>CPMK02, 05</td></tr>
-        <tr><td>4</td><td>Perhitungan Harga Pokok Pesanan (Job Order Costing)</td><td>CPMK02, 03, 04, 05</td></tr>
-        <tr><td>5</td><td>Perhitungan Harga Pokok Proses (Process Costing)</td><td>CPMK02, 03, 04, 05</td></tr>
-        <tr><td>6</td><td>Harga Pokok Proses – Metode FIFO & Rata-rata</td><td>CPMK02, 03, 04, 05</td></tr>
-        <tr><td>7</td><td>Pengerjaan Ulang Barang Rusak dan Sisa Bahan</td><td>CPMK02, 03, 04, 05</td></tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-<!-- ════════════════════════════════════
-     MINGGU 1
-════════════════════════════════════ -->
-<div id="tab-w1" class="section">
-  <div class="week-header">
-    <div class="week-num">01</div>
-    <div class="week-title-block">
-      <h2>The Manager and Management Accounting</h2>
-      <div class="cpmk-tag">CPMK01 · S11</div>
+  <div class="scoreboard">
+    <div class="tally">Terjawab benar: <b id="scoreCount">0</b> / <span id="answeredCount">0</span> dari 25</div>
+    <div class="btnrow">
+      <button class="btn secondary" id="revealAllBtn">Tampilkan semua jawaban</button>
+      <button class="btn" id="resetBtn">Ulangi dari awal</button>
     </div>
   </div>
 
-  <div class="content-card">
-    <h3>Apa itu Akuntansi Manajemen?</h3>
-    <p>Akuntansi manajemen adalah proses mengidentifikasi, mengukur, mengakumulasi, menganalisis, menyiapkan, menginterpretasikan, dan mengomunikasikan informasi keuangan yang digunakan manajemen untuk merencanakan, mengevaluasi, dan mengendalikan organisasi.</p>
-    <div class="key-concept">
-      <strong>Perbedaan utama:</strong> Akuntansi Keuangan → pihak <em>eksternal</em>. Akuntansi Manajemen → pihak <em>internal</em> (manajer).
-    </div>
+  <div id="quizRoot"></div>
+
+  <div class="final-banner" id="finalBanner">
+    <h2 id="finalScore"></h2>
+    <p>Semua 25 soal telah dijawab. Tekan "Ulangi dari awal" untuk mencoba lagi.</p>
   </div>
-
-  <div class="content-card">
-    <h3>Peran Akuntan Manajemen</h3>
-    <ul>
-      <li><strong>Perencanaan (Planning)</strong> – menyusun anggaran dan target kinerja</li>
-      <li><strong>Pengendalian (Controlling)</strong> – membandingkan aktual vs anggaran</li>
-      <li><strong>Pengambilan Keputusan (Decision-making)</strong> – menyediakan data biaya relevan</li>
-      <li><strong>Pelaporan kinerja</strong> – manajer butuh informasi akurat dan tepat waktu</li>
-    </ul>
-  </div>
-
-  <div class="content-card">
-    <h3>Etika Profesi Akuntan</h3>
-    <p>Akuntan manajemen wajib mematuhi kode etik profesi yang meliputi:</p>
-    <ul>
-      <li><strong>Kompetensi</strong> – menjaga keahlian dan pengetahuan profesional</li>
-      <li><strong>Kerahasiaan (Confidentiality)</strong> – tidak mengungkap informasi tanpa izin</li>
-      <li><strong>Integritas</strong> – menghindari konflik kepentingan</li>
-      <li><strong>Objektivitas (Credibility)</strong> – mengkomunikasikan informasi secara adil dan objektif</li>
-    </ul>
-    <div class="key-concept">
-      <strong>Ingat:</strong> Pelanggaran etika dapat merusak reputasi perusahaan dan profesi akuntan secara keseluruhan.
-    </div>
-  </div>
-
-  <div class="content-card">
-    <h3>Value Chain</h3>
-    <p>Rangkaian aktivitas penciptaan nilai dalam perusahaan meliputi:</p>
-    <ul>
-      <li>R&amp;D → Desain Produk → Produksi → Pemasaran → Distribusi → Layanan Pelanggan</li>
-    </ul>
-    <p style="margin-top:0.6rem">Akuntan biaya terlibat di seluruh tahap untuk mengelola biaya secara efektif.</p>
-  </div>
-</div>
-
-<!-- ════════════════════════════════════
-     MINGGU 2
-════════════════════════════════════ -->
-<div id="tab-w2" class="section">
-  <div class="week-header">
-    <div class="week-num">02</div>
-    <div class="week-title-block">
-      <h2>Pengantar Kos, Konsep Biaya, dan Akuntansi Biaya</h2>
-      <div class="cpmk-tag">CPMK02, CPMK05</div>
-    </div>
-  </div>
-
-  <div class="content-card">
-    <h3>Definisi Biaya (Cost)</h3>
-    <p>Biaya adalah pengorbanan sumber daya ekonomi yang diukur dalam satuan uang untuk mencapai tujuan tertentu. Biaya dibebankan ke <em>cost object</em> (objek biaya), misalnya: produk, departemen, atau proyek.</p>
-    <div class="key-concept">
-      <strong>Kos (Cost)</strong> = pengorbanan sumber daya<br>
-      <strong>Beban (Expense)</strong> = kos yang telah diakui dalam laporan laba rugi pada periode tertentu
-    </div>
-  </div>
-
-  <div class="content-card">
-    <h3>Klasifikasi Biaya Produksi</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Elemen Biaya</th><th>Keterangan</th><th>Contoh</th></tr></thead>
-        <tbody>
-          <tr><td>Bahan Baku Langsung (BBL)</td><td>Bahan yang dapat ditelusuri langsung ke produk</td><td>Kayu untuk mebel</td></tr>
-          <tr><td>Tenaga Kerja Langsung (TKL)</td><td>Upah yang dapat ditelusuri langsung ke produk</td><td>Upah pekerja perakitan</td></tr>
-          <tr><td>Overhead Pabrik (BOP)</td><td>Biaya produksi selain BBL & TKL</td><td>Listrik pabrik, depresiasi mesin</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="key-concept">
-      <strong>Prime Cost</strong> = BBL + TKL<br>
-      <strong>Conversion Cost</strong> = TKL + BOP
-    </div>
-  </div>
-
-  <div class="content-card">
-    <h3>Aliran Biaya Produksi</h3>
-    <div class="formula-box">
-      <span class="label">ALUR BIAYA</span>
-      Bahan Baku → Barang Dalam Proses (BDP) → Barang Jadi → HPP
-    </div>
-    <div class="formula-box">
-      <span class="label">RUMUS HARGA POKOK PRODUKSI</span>
-      HPP = Persediaan BDP Awal + Biaya Produksi Periode Ini − Persediaan BDP Akhir
-    </div>
-    <div class="formula-box">
-      <span class="label">RUMUS HPP (COST OF GOODS SOLD)</span>
-      COGS = Persediaan Barang Jadi Awal + HPP − Persediaan Barang Jadi Akhir
-    </div>
-  </div>
-
-  <div class="content-card">
-    <h3>Klasifikasi Biaya Berdasarkan Fungsi</h3>
-    <ul>
-      <li><strong>Biaya Produksi</strong> – terkait proses pembuatan produk</li>
-      <li><strong>Biaya Pemasaran</strong> – promosi, penjualan, distribusi</li>
-      <li><strong>Biaya Administrasi</strong> – manajemen umum & administrasi</li>
-    </ul>
-  </div>
-</div>
-
-<!-- ════════════════════════════════════
-     MINGGU 3
-════════════════════════════════════ -->
-<div id="tab-w3" class="section">
-  <div class="week-header">
-    <div class="week-num">03</div>
-    <div class="week-title-block">
-      <h2>Menentukan Perilaku Kos</h2>
-      <div class="cpmk-tag">CPMK02, CPMK05</div>
-    </div>
-  </div>
-
-  <div class="content-card">
-    <h3>Klasifikasi Berdasarkan Perilaku</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Jenis</th><th>Total Biaya</th><th>Per Unit</th><th>Contoh</th></tr></thead>
-        <tbody>
-          <tr><td>Biaya Variabel</td><td>Berubah proporsional dengan volume</td><td>Tetap</td><td>Bahan baku, upah borongan</td></tr>
-          <tr><td>Biaya Tetap</td><td>Tidak berubah dalam relevant range</td><td>Berubah</td><td>Sewa pabrik, depresiasi</td></tr>
-          <tr><td>Biaya Semi-variabel</td><td>Ada komponen tetap + variabel</td><td>Berubah</td><td>Tagihan listrik, telepon</td></tr>
-          <tr><td>Biaya Bertingkat</td><td>Naik pada level aktivitas tertentu</td><td>—</td><td>Gaji supervisor tambahan</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="content-card">
-    <h3>Metode Pemisahan Biaya Semi-Variabel</h3>
-
-    <div class="key-concept"><strong>1. Metode Titik Tertinggi-Terendah (High-Low Method)</strong></div>
-    <div class="formula-box">
-      <span class="label">LANGKAH HIGH-LOW METHOD</span>
-      Tarif Variabel (b) = (Biaya Tertinggi − Biaya Terendah) ÷ (Volume Tertinggi − Volume Terendah)<br><br>
-      Biaya Tetap (a)    = Total Biaya − (b × Volume)<br><br>
-      Persamaan: Y = a + bX
-    </div>
-
-    <div class="key-concept"><strong>2. Metode Kuadrat Terkecil (Least Squares / Regresi)</strong></div>
-    <div class="formula-box">
-      <span class="label">REGRESI LINEAR</span>
-      Y = a + bX<br><br>
-      b = [n·ΣXY − ΣX·ΣY] ÷ [n·ΣX² − (ΣX)²]<br>
-      a = (ΣY − b·ΣX) ÷ n
-    </div>
-
-    <div class="key-concept"><strong>3. Metode Scattergraph</strong> – plot data pada grafik, tarik garis terbaik secara visual.</div>
-  </div>
-
-  <div class="content-card">
-    <h3>Relevant Range</h3>
-    <p>Rentang aktivitas di mana asumsi perilaku biaya tetap berlaku. Di luar <em>relevant range</em>, biaya tetap bisa berubah (misalnya: menyewa pabrik baru jika produksi meningkat drastis).</p>
-  </div>
-</div>
-
-<!-- ════════════════════════════════════
-     MINGGU 4
-════════════════════════════════════ -->
-<div id="tab-w4" class="section">
-  <div class="week-header">
-    <div class="week-num">04</div>
-    <div class="week-title-block">
-      <h2>Perhitungan Harga Pokok Pesanan</h2>
-      <div class="cpmk-tag">CPMK02, 03, 04, 05 · Job Order Costing</div>
-    </div>
-  </div>
-
-  <div class="content-card">
-    <h3>Kapan Job Order Costing Digunakan?</h3>
-    <p>Sistem ini cocok untuk perusahaan yang memproduksi barang/jasa <strong>berdasarkan pesanan spesifik</strong> (heterogen), seperti:</p>
-    <ul>
-      <li>Percetakan, kontraktor bangunan, pembuatan mebel custom</li>
-      <li>Kantor hukum, konsultan, rumah sakit</li>
-    </ul>
-    <div class="key-concept">
-      <strong>Dokumen kunci:</strong> Job Cost Sheet (Kartu Biaya Pesanan) — mencatat semua biaya yang dibebankan ke pesanan tertentu.
-    </div>
-  </div>
-
-  <div class="content-card">
-    <h3>Alur Pencatatan Job Order Costing</h3>
-    <ul>
-      <li><strong>Bahan Baku</strong>: Berdasarkan bukti permintaan bahan (material requisition slip)</li>
-      <li><strong>Tenaga Kerja</strong>: Berdasarkan kartu jam kerja (time ticket)</li>
-      <li><strong>Overhead</strong>: Dibebankan menggunakan <em>tarif overhead yang ditentukan di muka</em> (predetermined overhead rate)</li>
-    </ul>
-    <div class="formula-box">
-      <span class="label">TARIF OVERHEAD DITENTUKAN DI MUKA</span>
-      Tarif BOP = Estimasi Total BOP ÷ Estimasi Dasar Alokasi<br><br>
-      Dasar alokasi: jam TKL, jam mesin, biaya TKL, unit produksi
-    </div>
-    <div class="formula-box">
-      <span class="label">BOP DIBEBANKAN</span>
-      BOP Dibebankan = Tarif BOP × Dasar Alokasi Aktual
-    </div>
-  </div>
-
-  <div class="content-card">
-    <h3>Over/Under Applied Overhead</h3>
-    <div class="formula-box">
-      <span class="label">SELISIH BOP</span>
-      Over-applied  : BOP Dibebankan > BOP Aktual (penyesuaian − HPP)<br>
-      Under-applied : BOP Dibebankan &lt; BOP Aktual (penyesuaian + HPP)
-    </div>
-    <p>Selisih kecil langsung disesuaikan ke HPP. Selisih besar dialokasikan ke BDP, Barang Jadi, dan HPP secara proporsional.</p>
-  </div>
-
-  <div class="content-card">
-    <h3>Jurnal Dasar Job Order Costing</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Transaksi</th><th>Debit</th><th>Kredit</th></tr></thead>
-        <tbody>
-          <tr><td>Beli bahan baku</td><td>Persediaan Bahan Baku</td><td>Utang / Kas</td></tr>
-          <tr><td>Pakai bahan baku langsung</td><td>BDP</td><td>Persediaan BB</td></tr>
-          <tr><td>Catat upah langsung</td><td>BDP</td><td>Utang Gaji</td></tr>
-          <tr><td>Bebankan BOP</td><td>BDP</td><td>BOP Dibebankan</td></tr>
-          <tr><td>Selesai produksi</td><td>Persediaan Barang Jadi</td><td>BDP</td></tr>
-          <tr><td>Penjualan</td><td>HPP</td><td>Persediaan BJ</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<!-- ════════════════════════════════════
-     MINGGU 5
-════════════════════════════════════ -->
-<div id="tab-w5" class="section">
-  <div class="week-header">
-    <div class="week-num">05</div>
-    <div class="week-title-block">
-      <h2>Perhitungan Harga Pokok Proses</h2>
-      <div class="cpmk-tag">CPMK02, 03, 04, 05 · Process Costing</div>
-    </div>
-  </div>
-
-  <div class="content-card">
-    <h3>Karakteristik Process Costing</h3>
-    <p>Digunakan pada perusahaan yang memproduksi produk <strong>homogen secara massal</strong> melalui serangkaian proses/departemen, seperti: semen, kimia, minuman, tekstil.</p>
-    <div class="key-concept">
-      Biaya diakumulasi per <strong>departemen/proses</strong>, lalu dibagi rata ke semua unit yang diproses.
-    </div>
-  </div>
-
-  <div class="content-card">
-    <h3>Konsep Unit Ekuivalen (Equivalent Units)</h3>
-    <p>Unit ekuivalen = ukuran output yang menyamakan unit setengah jadi dengan unit selesai untuk tujuan perhitungan biaya.</p>
-    <div class="formula-box">
-      <span class="label">UNIT EKUIVALEN</span>
-      EU = Unit Selesai + (Unit BDP Akhir × % Penyelesaian)
-    </div>
-    <p><strong>Penting:</strong> Biasanya Bahan Baku dimasukkan 100% di awal proses, sedangkan Konversi (TKL + BOP) ditambahkan secara bertahap.</p>
-  </div>
-
-  <div class="content-card">
-    <h3>Laporan Biaya Produksi — Metode Rata-rata (Weighted Average)</h3>
-    <div class="formula-box">
-      <span class="label">LANGKAH-LANGKAH</span>
-      1. Hitung Total Unit (BDP Awal + Dimulai)<br>
-      2. Hitung Unit Ekuivalen = Unit Selesai + (BDP Akhir × %)<br>
-      3. Hitung Total Biaya = Biaya BDP Awal + Biaya Periode Ini<br>
-      4. Biaya per EU = Total Biaya ÷ EU<br>
-      5. Alokasikan biaya ke: Unit Selesai & BDP Akhir
-    </div>
-    <div class="key-concept">
-      Metode Rata-rata: biaya BDP awal <em>digabungkan</em> dengan biaya periode ini sebelum dihitung per unit ekuivalen.
-    </div>
-  </div>
-</div>
-
-<!-- ════════════════════════════════════
-     MINGGU 6
-════════════════════════════════════ -->
-<div id="tab-w6" class="section">
-  <div class="week-header">
-    <div class="week-num">06</div>
-    <div class="week-title-block">
-      <h2>Process Costing – Metode FIFO</h2>
-      <div class="cpmk-tag">CPMK02, 03, 04, 05</div>
-    </div>
-  </div>
-
-  <div class="content-card">
-    <h3>Perbedaan Metode FIFO vs Rata-rata</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Aspek</th><th>Rata-rata (WA)</th><th>FIFO</th></tr></thead>
-        <tbody>
-          <tr><td>Perlakuan BDP Awal</td><td>Digabung ke biaya periode ini</td><td>Dipisah — diselesaikan lebih dulu</td></tr>
-          <tr><td>Unit Ekuivalen</td><td>EU = Selesai + BDP Akhir × %</td><td>EU = (BDP Awal × sisa %) + Started & Completed + BDP Akhir × %</td></tr>
-          <tr><td>Biaya per EU</td><td>(Biaya Awal + Biaya Periode) ÷ EU</td><td>Hanya Biaya Periode ÷ EU</td></tr>
-          <tr><td>Akurasi kos</td><td>Lebih sederhana</td><td>Lebih akurat per periode</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="content-card">
-    <h3>Langkah Metode FIFO</h3>
-    <div class="formula-box">
-      <span class="label">UNIT EKUIVALEN — FIFO</span>
-      EU = (BDP Awal × % sisa penyelesaian)
-           + (Unit Dimulai & Selesai Periode Ini)
-           + (BDP Akhir × % penyelesaian)
-    </div>
-    <div class="formula-box">
-      <span class="label">BIAYA PER EU — FIFO</span>
-      Biaya per EU = Biaya Ditambahkan Periode Ini ÷ EU FIFO<br><br>
-      (Biaya BDP Awal TIDAK dimasukkan dalam pembilang!)
-    </div>
-    <div class="key-concept">
-      Alokasi biaya ke unit selesai:<br>
-      = Biaya BDP Awal + (EU sisa BDP Awal × Biaya per EU) + (Started & Completed × Total Biaya per EU)
-    </div>
-  </div>
-
-  <div class="content-card">
-    <h3>Transferred-in Cost</h3>
-    <p>Biaya yang ditransfer masuk dari departemen sebelumnya. Diperlakukan seperti bahan baku yang dimasukkan 100% di awal departemen berikutnya.</p>
-    <div class="formula-box">
-      <span class="label">TOTAL BIAYA PER UNIT (PRODUK AKHIR)</span>
-      = Biaya Dept. 1 per unit + Biaya Dept. 2 per unit + ... + Biaya Dept. n per unit
-    </div>
-  </div>
-</div>
-
-<!-- ════════════════════════════════════
-     MINGGU 7
-════════════════════════════════════ -->
-<div id="tab-w7" class="section">
-  <div class="week-header">
-    <div class="week-num">07</div>
-    <div class="week-title-block">
-      <h2>Pengerjaan Ulang Barang Rusak dan Sisa Bahan</h2>
-      <div class="cpmk-tag">CPMK02, 03, 04, 05</div>
-    </div>
-  </div>
-
-  <div class="content-card">
-    <h3>Terminologi Kegagalan Produksi</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Istilah</th><th>Definisi</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Spoilage (Barang Rusak)</strong></td><td>Unit yang tidak memenuhi standar dan tidak dapat diperbaiki secara ekonomis; bisa dijual sebagai barang cacat/rongsokan</td></tr>
-          <tr><td><strong>Rework (Pengerjaan Ulang)</strong></td><td>Unit yang tidak memenuhi standar tetapi masih dapat diperbaiki hingga layak jual</td></tr>
-          <tr><td><strong>Scrap (Sisa Bahan)</strong></td><td>Sisa bahan produksi bernilai rendah; tidak dianggap sebagai produk utama</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="content-card">
-    <h3>Normal vs Abnormal Spoilage</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Jenis</th><th>Definisi</th><th>Perlakuan Biaya</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Normal Spoilage</strong></td><td>Kerusakan yang tidak terelakkan dalam proses produksi yang efisien (di bawah batas toleransi)</td><td>Dibebankan ke unit yang <em>baik</em> (good units) → menaikkan HPP unit baik</td></tr>
-          <tr><td><strong>Abnormal Spoilage</strong></td><td>Kerusakan melebihi batas normal; disebabkan kelalaian atau kerusakan mesin</td><td>Dibebankan ke <em>Kerugian Abnormal Spoilage</em> (rekening rugi-laba periode berjalan)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="formula-box">
-      <span class="label">BIAYA UNIT BAIK (JOB ORDER)</span>
-      HPP per Unit Baik = Total Biaya Pesanan ÷ Unit Baik yang Dihasilkan<br><br>
-      (Normal spoilage absorbed ke good units)
-    </div>
-  </div>
-
-  <div class="content-card">
-    <h3>Perlakuan Sisa Bahan (Scrap)</h3>
-    <ul>
-      <li><strong>Scrap bernilai tidak signifikan</strong>: langsung dicatat saat penjualan (debit Kas, kredit HPP atau Pendapatan Lain-lain)</li>
-      <li><strong>Scrap signifikan – dapat diatribusikan ke pesanan tertentu</strong>: mengurangi biaya pesanan yang bersangkutan</li>
-      <li><strong>Scrap signifikan – tidak dapat diatribusikan</strong>: mengurangi BOP aktual atau diakui sebagai pendapatan lain-lain</li>
-    </ul>
-    <div class="formula-box">
-      <span class="label">JURNAL SCRAP (BISA DIATRIBUSIKAN)</span>
-      Dr. Persediaan Scrap    xxx<br>
-      &nbsp;&nbsp;&nbsp;Cr. BDP (Job tertentu)  xxx
-    </div>
-  </div>
-
-  <div class="content-card">
-    <h3>Perlakuan Rework</h3>
-    <ul>
-      <li><strong>Normal rework – spesifik ke pesanan</strong>: biaya perbaikan dibebankan ke pesanan tersebut</li>
-      <li><strong>Normal rework – umum (tidak spesifik)</strong>: dibebankan ke BOP (karena bersifat normal dan umum)</li>
-      <li><strong>Abnormal rework</strong>: dibebankan ke rekening Kerugian Abnormal Rework (rugi-laba)</li>
-    </ul>
-  </div>
-</div>
-
-<!-- ════════════════════════════════════
-     QUIZ — PILIHAN GANDA
-════════════════════════════════════ -->
-<div id="tab-quiz" class="section">
-  <div class="quiz-intro">
-    <h2>Latihan Pilihan Ganda</h2>
-    <p>30 soal · Pilih jawaban, lalu lihat penjelasan otomatis · Skor dihitung di akhir</p>
-  </div>
-
-  <div class="quiz-stats">
-    <div class="stat-box"><div class="num">30</div><div class="lbl">Total Soal</div></div>
-    <div class="stat-box"><div class="num" id="answered-count">0</div><div class="lbl">Terjawab</div></div>
-    <div class="stat-box"><div class="num" id="correct-count">0</div><div class="lbl">Benar</div></div>
-  </div>
-
-  <div class="progress-bar-wrap"><div class="progress-bar" id="progress-bar"></div></div>
-
-  <div id="questions-container"></div>
-
-  <button class="btn-submit" onclick="showScore()">Lihat Nilai Saya →</button>
-
-  <div id="score-display">
-    <h3>Nilai Kamu</h3>
-    <div class="score-num" id="final-score">—</div>
-    <p id="score-label">dari 30 soal benar</p>
-    <button class="btn-reset" onclick="resetQuiz()">Ulangi Kuis</button>
-  </div>
-</div>
-
-<!-- ════════════════════════════════════
-     ESSAY
-════════════════════════════════════ -->
-<div id="tab-essay" class="section">
-  <div class="quiz-intro">
-    <h2>Soal Essay</h2>
-    <p>7 soal essay · Klik "Lihat Panduan Jawaban" untuk membuka kunci jawaban</p>
-  </div>
-  <div id="essay-container"></div>
-</div>
-
 </main>
 
+<footer>
+  Sumber: Naskah UAS Genap TA. 2024/2025 — Akuntansi Keuangan Menengah 1, Kelas E, FBE UII.
+</footer>
+
 <script>
-// ══════════════════════════════════════
-// DATA SOAL PILIHAN GANDA
-// ══════════════════════════════════════
-const questions = [
-  // ── MINGGU 1 ──
-  {
-    week: 1, q: "Perbedaan utama antara akuntansi keuangan dan akuntansi manajemen adalah...",
-    opts: ["Akuntansi keuangan menggunakan satuan non-keuangan", "Akuntansi manajemen berfokus pada pengguna internal", "Akuntansi manajemen wajib mengikuti PSAK", "Akuntansi keuangan digunakan untuk pengambilan keputusan internal"],
-    ans: 1, exp: "Akuntansi manajemen dirancang untuk pengguna internal (manajer) dalam merencanakan, mengendalikan, dan mengambil keputusan. Akuntansi keuangan melayani pengguna eksternal (investor, kreditur) dan harus mengikuti standar seperti PSAK."
+const QUESTIONS = [
+{
+  q: "Jurnal yang dibuat untuk rekonsiliasi bank:",
+  options: {
+    A: "Diambil dari bagian \"saldo per bank\" saja.",
+    B: "Akan didebitkan akun Biaya Administrasi Umum apabila terdapat biaya administrasi bank.",
+    C: "Akan dikreditkan akun Piutang Usaha apabila ada cek kosong (NSF).",
+    D: "Akan didebitkan akun Hutang Usaha apabila ada cek kosong (NSF)."
   },
-  {
-    week: 1, q: "Salah satu prinsip etika profesi akuntan adalah kerahasiaan (confidentiality). Apa artinya?",
-    opts: ["Akuntan tidak boleh menerima honorarium", "Akuntan tidak boleh mengungkap informasi profesional tanpa otorisasi yang sesuai", "Akuntan harus melaporkan semua informasi ke publik", "Akuntan harus selalu memihak manajemen"],
-    ans: 1, exp: "Kerahasiaan berarti akuntan harus menjaga kerahasiaan informasi yang diperoleh selama menjalankan tugas profesionalnya dan tidak mengungkapkannya kepada pihak ketiga tanpa otorisasi yang tepat."
+  correct: "B",
+  explain: "Hanya pos-pos di sisi saldo per buku yang memerlukan jurnal penyesuaian (mis. biaya administrasi bank → debit Biaya Administrasi Umum, kredit Kas). Pos NSF justru menambah Piutang Usaha (debit), bukan mengkreditkannya."
+},
+{
+  q: "Pada saat menyiapkan rekonsiliasi bank, kredit bank adalah:",
+  options: {
+    A: "Ditambahkan ke saldo laporan bank.",
+    B: "Dikurangkan dari saldo laporan bank.",
+    C: "Ditambahkan ke saldo per buku.",
+    D: "Dikurangkan dari saldo per buku."
   },
-  {
-    week: 1, q: "Value chain dalam konteks akuntansi manajemen mencakup...",
-    opts: ["Hanya proses produksi saja", "Seluruh rangkaian aktivitas penciptaan nilai mulai dari R&D hingga layanan pelanggan", "Hanya aktivitas pemasaran", "Hanya aktivitas distribusi dan penjualan"],
-    ans: 1, exp: "Value chain mencakup seluruh rangkaian aktivitas: R&D → Desain Produk → Produksi → Pemasaran → Distribusi → Layanan Pelanggan. Akuntan biaya memantau biaya di setiap tahap ini."
+  correct: "C",
+  explain: "Memo kredit dari bank (mis. inkaso wesel oleh bank) berarti bank telah menambah saldo perusahaan namun perusahaan belum mencatatnya — sehingga item ini ditambahkan ke saldo per buku."
+},
+{
+  q: "Dari informasi berikut:\n1) Uang Tunai di Bank – rekening giro sebesar $13.500,\n2) Uang tunai sebesar $500,\n3) Post-dated checks yang diterima sejumlah $3.500\n4) Sertifikat deposito sejumlah $124.000.\n\nBerapa jumlah yang harus dilaporkan sebagai kas dalam laporan posisi keuangan?",
+  options: {
+    A: "$13.500.",
+    B: "$14.000.",
+    C: "$17.500.",
+    D: "$131.500."
   },
-  {
-    week: 1, q: "Fungsi pengendalian (controlling) dalam akuntansi manajemen dilakukan dengan cara...",
-    opts: ["Menyusun laporan keuangan untuk investor", "Membandingkan hasil aktual dengan anggaran dan mengambil tindakan korektif", "Menentukan harga jual produk", "Menghitung pajak penghasilan perusahaan"],
-    ans: 1, exp: "Pengendalian dilakukan dengan membandingkan kinerja aktual terhadap anggaran (rencana) yang telah ditetapkan, lalu mengidentifikasi penyimpangan dan mengambil tindakan korektif."
+  correct: "B",
+  explain: "Kas hanya mencakup rekening giro ($13.500) + uang tunai ($500) = $14.000. Post-dated check bukan kas (setara piutang) dan sertifikat deposito diklasifikasikan sebagai investasi, bukan kas."
+},
+{
+  q: "Jika laporan bank akhir bulan menunjukkan saldo $36.000, outstanding checks adalah $12.000, setoran dalam perjalanan $4.000 pada akhir bulan, dan cek sebesar $500 secara keliru dibebankan oleh bank ke rekening, maka saldo yang benar di rekening bank pada akhir bulan adalah:",
+  options: {
+    A: "$27.500.",
+    B: "$28.500.",
+    C: "$20.000.",
+    D: "$43.500."
   },
-  // ── MINGGU 2 ──
-  {
-    week: 2, q: "Conversion cost terdiri dari...",
-    opts: ["Bahan Baku Langsung + Tenaga Kerja Langsung", "Tenaga Kerja Langsung + Overhead Pabrik", "Bahan Baku Langsung + Overhead Pabrik", "Semua elemen biaya produksi"],
-    ans: 1, exp: "Conversion cost = TKL + BOP. Disebut 'biaya konversi' karena ini adalah biaya untuk mengubah (mengkonversi) bahan baku menjadi produk jadi, di luar bahan bakunya sendiri."
+  correct: "B",
+  explain: "36.000 − 12.000 (outstanding checks) + 4.000 (setoran dalam perjalanan) + 500 (koreksi kesalahan bank yang keliru mendebit) = $28.500."
+},
+{
+  q: "Dalam mempersiapkan rekonsiliasi bank untuk bulan Juli 2025, Henke, Inc. telah menyediakan informasi berikut.\n1) Saldo per laporan bank, 31/7/2025 = $39.140\n2) Cek NSF dikembalikan dengan laporan bank 31/7/2025 = 450\n3) Setoran dalam perjalanan, 31/7/2025 = 5.000\n4) Cek yang belum dibayar, 31/7/2025 = 5.200\n5) Biaya administrasi bank untuk bulan Juli = 20\n\nBerapa saldo kas yang benar pada tanggal 31 Juli 2025?",
+  options: {
+    A: "$39.370",
+    B: "$38.940",
+    C: "$38.490",
+    D: "$38,470"
   },
-  {
-    week: 2, q: "Perusahaan memiliki data: Persediaan BDP awal Rp 20 jt, Biaya produksi periode ini Rp 150 jt, Persediaan BDP akhir Rp 30 jt. Harga pokok produksi adalah...",
-    opts: ["Rp 140 jt", "Rp 160 jt", "Rp 200 jt", "Rp 120 jt"],
-    ans: 0, exp: "HPP = BDP Awal + Biaya Produksi − BDP Akhir = 20 + 150 − 30 = Rp 140 juta."
+  correct: "B",
+  explain: "Dari sisi saldo bank: 39.140 + 5.000 (setoran dalam perjalanan) − 5.200 (cek belum dibayar) = $38.940. NSF dan biaya administrasi adalah penyesuaian di sisi saldo per buku, bukan sisi bank."
+},
+{
+  q: "Jurnal yang dibuat pada saat mencatat penghapusan piutang, dengan metode allowance adalah:",
+  options: {
+    A: "Debit: Allowance for Doubtful Accounts, Credit: Accounts Receivable.",
+    B: "Debit: Allowance for Doubtful Accounts; Credit: Bad Debt Expense.",
+    C: "Debit: Bad Debt Expense; Credit: Allowance for Doubtful Accounts.",
+    D: "Debit: Accounts Receivable; Credit: Allowance for Doubtful Accounts."
   },
-  {
-    week: 2, q: "Biaya yang TIDAK dapat ditelusuri secara langsung ke produk tertentu disebut...",
-    opts: ["Biaya langsung (direct cost)", "Biaya tidak langsung (indirect cost)", "Biaya variabel", "Biaya relevan"],
-    ans: 1, exp: "Biaya tidak langsung (indirect cost) adalah biaya yang tidak dapat ditelusuri secara ekonomis ke objek biaya tertentu. Contohnya adalah biaya overhead pabrik seperti listrik pabrik atau depresiasi mesin."
+  correct: "A",
+  explain: "Penghapusan piutang tak tertagih (write-off) di bawah metode allowance mengurangi cadangan dan piutang usaha secara bersamaan, tanpa menyentuh Bad Debt Expense lagi."
+},
+{
+  q: "PT Amarta menjual barang dagangan secara kredit sebesar $10.000 dengan termin 2/10, n/30. Jika Perusahaan menggunakan net method dalam mencatat penjualan kredit tersebut, maka berapa yang harus dicatat dalam sales revenue?",
+  options: {
+    A: "$ 9.800.",
+    B: "$ 9.900.",
+    C: "$10.000.",
+    D: "$10.200."
   },
-  {
-    week: 2, q: "Prime cost adalah gabungan dari...",
-    opts: ["TKL + BOP", "BBL + BOP", "BBL + TKL", "BBL + TKL + BOP"],
-    ans: 2, exp: "Prime cost = Bahan Baku Langsung (BBL) + Tenaga Kerja Langsung (TKL). Ini adalah biaya utama yang dapat ditelusuri langsung ke produk."
+  correct: "A",
+  explain: "Net method mencatat penjualan sudah dikurangi diskon yang diasumsikan akan diambil: 10.000 × (1 − 2%) = $9.800."
+},
+{
+  q: "PT Gapura menjual barang dagangan secara kredit sebesar $10.000 dengan termin 1/15, n/30. Jika Perusahaan menggunakan gross method dalam mencatat penjualan kredit tersebut, maka jurnal yang dibuat adalah:",
+  options: {
+    A: "Debit Accounts Receivable $9.900.",
+    B: "Debit Accounts Receivable $9.900 dan Sales Discounts $100.",
+    C: "Debit Accounts Receivable $10.000.",
+    D: "Debit Accounts Receivable $10.000 dan Sales Discounts $100."
   },
-  // ── MINGGU 3 ──
-  {
-    week: 3, q: "Pada metode High-Low, data menunjukkan: volume tertinggi 5.000 unit biaya Rp 25 jt; volume terendah 2.000 unit biaya Rp 13 jt. Berapa tarif biaya variabel per unit?",
-    opts: ["Rp 3.000", "Rp 4.000", "Rp 5.000", "Rp 6.000"],
-    ans: 1, exp: "Tarif variabel = (25.000.000 − 13.000.000) ÷ (5.000 − 2.000) = 12.000.000 ÷ 3.000 = Rp 4.000 per unit."
+  correct: "C",
+  explain: "Gross method mencatat piutang dan penjualan pada nilai bruto penuh saat transaksi; diskon baru dicatat kemudian jika pelanggan benar-benar membayar dalam periode diskon."
+},
+{
+  q: "Net sales PT Makro selama tahun 2024 sebesar €700.000. Pada tanggal 31 December 2024 sebelum penyesuaian, terdapat saldo accounts receivable €125.000 debit, dan allowance for doubtful accounts €1.200 debit. PT Makro mengestimasi piutang tak tertagih sebesar 2% dari saldo piutang. Berapa nilai realisasi bersih (cash realizable value) dari piutang tersebut yang disajikan pada laporan posisi keuangan 31 Desember 2024?",
+  options: {
+    A: "€112.000",
+    B: "€122.500",
+    C: "€111.000",
+    D: "€109.800"
   },
-  {
-    week: 3, q: "Biaya sewa gedung pabrik sebesar Rp 50 juta per bulan terlepas dari jumlah produksi. Ini termasuk jenis biaya...",
-    opts: ["Biaya variabel", "Biaya tetap", "Biaya semi-variabel", "Biaya bertingkat"],
-    ans: 1, exp: "Biaya tetap adalah biaya yang tidak berubah secara total dalam relevant range meskipun volume aktivitas berubah. Sewa gedung adalah contoh klasik biaya tetap."
+  correct: "B",
+  explain: "Estimasi allowance yang dibutuhkan = 2% × €125.000 = €2.500. Nilai realisasi bersih = piutang − allowance akhir = 125.000 − 2.500 = €122.500 (saldo debit awal allowance hanya memengaruhi besar beban piutang tak tertagih, bukan nilai realisasi bersih akhir)."
+},
+{
+  q: "Pada akhir tahun, PT Lamda mempunyai saldo akun sebagai berikut:\nAccounts receivable = $60.000\nAllowance for doubtful accounts = $3.600\nSales discounts = $2.400\n\nPT Lamda harus menyajikan piutang bersih sebesar:",
+  options: {
+    A: "$54.000.",
+    B: "$56.400.",
+    C: "$57.600.",
+    D: "$60.000."
   },
-  {
-    week: 3, q: "Tagihan listrik pabrik terdiri dari biaya tetap Rp 5 jt/bulan ditambah Rp 200 per kWh yang digunakan. Tagihan ini tergolong biaya...",
-    opts: ["Biaya variabel murni", "Biaya tetap murni", "Biaya semi-variabel (mixed cost)", "Biaya bertingkat"],
-    ans: 2, exp: "Biaya semi-variabel (mixed cost) memiliki komponen tetap (Rp 5 jt abonemen) dan komponen variabel (Rp 200/kWh). Tagihan listrik adalah contoh paling umum."
+  correct: "B",
+  explain: "Piutang bersih (net receivable) = Accounts Receivable − Allowance for Doubtful Accounts = 60.000 − 3.600 = $56.400. Sales discounts adalah akun kontra-pendapatan, tidak mengurangi piutang."
+},
+{
+  q: "PT JAYA menjual barang dagangan $100.000. Atas penjualan ini PT JAYA menerima piutang wesel/Note Receivable dari pelanggan sebesar $100.000, bunga 5%. Berapa besarnya bunga yang akan dicatat pada 31 Desember 2025, jika penjualan dilakukan pada 1 Juli 2025?",
+  options: {
+    A: "$0.",
+    B: "$1.250.",
+    C: "$2.500.",
+    D: "$5.000."
   },
-  {
-    week: 3, q: "Relevant range dalam konteks perilaku biaya adalah...",
-    opts: ["Rentang waktu di mana biaya dicatat", "Rentang volume aktivitas di mana asumsi perilaku biaya tetap berlaku", "Batas maksimum produksi perusahaan", "Rentang harga jual yang relevan"],
-    ans: 1, exp: "Relevant range adalah rentang volume aktivitas normal di mana asumsi tentang perilaku biaya (tetap atau variabel) dianggap berlaku. Di luar rentang ini, pola biaya bisa berubah."
+  correct: "C",
+  explain: "Bunga dari 1 Juli sampai 31 Desember 2025 = 6 bulan. Bunga = 100.000 × 5% × 6/12 = $2.500."
+},
+{
+  q: "Milner Co. menjual barang dagangan kepada Family Co. sebesar $30.000 pada 1 November 2024. Atas penjualan ini diterima wesel $30.000, bunga 6%, umur 6 bulan. Jurnal yang dibuat Milner atas penerimaan wesel:",
+  options: {
+    A: "Debit: Account Receivable $30.000 ; Credit: Sales Revenue $30.000",
+    B: "Debit: Note Receivable $30.000 ; Credit: Sales Revenue $30.000",
+    C: "Debit: Account Receivable $30.900 ; Credit: Sales Revenue $30.900",
+    D: "Debit: Note Receivable $30.900 ; Credit: Sales Revenue $30.900"
   },
-  // ── MINGGU 4 ──
-  {
-    week: 4, q: "Job order costing paling tepat diterapkan pada perusahaan yang...",
-    opts: ["Memproduksi produk homogen secara massal", "Memproduksi barang berdasarkan pesanan khusus dengan spesifikasi berbeda-beda", "Memproduksi satu jenis produk dalam jumlah sangat besar", "Bergerak di bidang perdagangan eceran"],
-    ans: 1, exp: "Job order costing cocok untuk perusahaan yang mengerjakan pesanan unik/khusus, di mana setiap pesanan memiliki spesifikasi berbeda. Contoh: percetakan, kontraktor, pembuat mebel custom."
+  correct: "B",
+  explain: "Pada saat penerimaan wesel, dicatat sebesar nilai nominal saja ($30.000); bunga belum diakui karena belum berjalan waktunya dan dicatat terpisah saat accrual."
+},
+{
+  q: "Berikut ini pernyataan yang benar tentang Pengakuan/Recognition dari Piutang Wesel Jangka Panjang/Long Term Note Receivable:",
+  options: {
+    A: "Dicatat sebesar nilai nominal dikurangi Cadangan",
+    B: "Dicatat sebesar present value dari cash yang diharapkan akan diterima",
+    C: "Dicatat sebesar future value dari cash yang diharapkan akan diterima",
+    D: "Dicatat sebesar nilai piutang ditambah bunga."
   },
-  {
-    week: 4, q: "Jika total estimasi BOP Rp 120 jt dan estimasi jam TKL 40.000 jam, berapa tarif BOP per jam TKL?",
-    opts: ["Rp 2.000", "Rp 3.000", "Rp 4.000", "Rp 5.000"],
-    ans: 1, exp: "Tarif BOP = 120.000.000 ÷ 40.000 = Rp 3.000 per jam TKL."
+  correct: "B",
+  explain: "Piutang wesel jangka panjang diakui sebesar nilai kini (present value) dari kas yang diharapkan akan diterima di masa depan, mengingat nilai waktu uang."
+},
+{
+  q: "Jika note receivable diterbitkan dengan state rate/ bunga nominal yang lebih kecil dari market rate, maka note receivable akan diterbitkan:",
+  options: {
+    A: "Sebesar Face Value",
+    B: "Ada Premium",
+    C: "Ada Discount",
+    D: "Sebesar nilai Nominal"
   },
-  {
-    week: 4, q: "BOP dibebankan Rp 80 jt, BOP aktual Rp 90 jt. Kondisi ini disebut...",
-    opts: ["Over-applied overhead sebesar Rp 10 jt", "Under-applied overhead sebesar Rp 10 jt", "Over-applied overhead sebesar Rp 90 jt", "Tidak ada selisih BOP"],
-    ans: 1, exp: "Under-applied terjadi ketika BOP yang dibebankan (Rp 80 jt) LEBIH KECIL dari BOP aktual (Rp 90 jt). Selisih Rp 10 jt biasanya ditambahkan ke HPP."
+  correct: "C",
+  explain: "Jika bunga nominal (stated rate) lebih rendah dari bunga pasar (market rate), nilai kini kas yang diterima lebih kecil dari nilai nominal, sehingga wesel diterbitkan dengan diskon."
+},
+{
+  q: "Global Group memberikan pinjaman kepada Mariana Co. Atas pinjaman yang diberikan, Global Group menerima wesel/note, umur 3 tahun, nominal $10.000 bunga 12% annually. Tingkat bunga pasar/market rate untuk wesel dengan risiko sejenis 10%. Diketahui Present value annuity tahun ke 3 untuk tingkat bunga 10% sebesar 2,487, untuk tingkat bunga 12% sebesar 2,4018. Sedangkan present value 1 untuk tingkat bunga 10% sebesar 0,751, untuk tingkat bunga 12% sebesar 0,7118.\n\nGlobal Group mencatat penerimaan wesel sebesar:",
+  options: {
+    A: "$9.520",
+    B: "$10.000",
+    C: "$11.200",
+    D: "$10.494"
   },
-  {
-    week: 4, q: "Dokumen yang digunakan untuk mencatat semua biaya yang dibebankan ke satu pesanan tertentu adalah...",
-    opts: ["Material Requisition Slip", "Time Ticket", "Job Cost Sheet", "Purchase Order"],
-    ans: 2, exp: "Job Cost Sheet (Kartu Biaya Pesanan) adalah dokumen utama dalam job order costing yang mencatat semua biaya (bahan, tenaga kerja, overhead) yang dibebankan ke pesanan tertentu."
+  correct: "D",
+  explain: "Bunga tahunan aktual dibayar sebesar stated rate 12% = $1.200, didiskontokan dengan market rate 10%: PV bunga = 1.200 × 2,487 = 2.984,4; PV pokok = 10.000 × 0,751 = 7.510. Total = $10.494,4 ≈ $10.494."
+},
+{
+  q: "Saat perusahaan menggunakan sistem persediaan perpetual,",
+  options: {
+    A: "tidak ada akun Purchases yang digunakan.",
+    B: "akun Cost of Goods Sold account digunakan.",
+    C: "dua jurnal diperlukan untuk mencatat transaksi penjualan.",
+    D: "semua jawaban di atas benar."
   },
-  {
-    week: 4, q: "Saat produk selesai dikerjakan, jurnal yang dibuat adalah...",
-    opts: ["Dr. BDP – Cr. Barang Jadi", "Dr. Barang Jadi – Cr. BDP", "Dr. HPP – Cr. BDP", "Dr. BDP – Cr. HPP"],
-    ans: 1, exp: "Ketika produksi selesai, biaya dipindahkan dari Barang Dalam Proses (BDP) ke Persediaan Barang Jadi: Dr. Persediaan Barang Jadi, Cr. BDP."
+  correct: "D",
+  explain: "Ketiga pernyataan benar: sistem perpetual tidak memakai akun Purchases, langsung menggunakan akun Cost of Goods Sold, dan setiap penjualan memerlukan dua jurnal (mencatat pendapatan/piutang, serta mencatat COGS dan pengurangan persediaan)."
+},
+{
+  q: "Barang dalam perjalanan yang dikirimkan dengan f.o.b. shipping point, harus....",
+  options: {
+    A: "dimasukkan dalam inventory penjual.",
+    B: "dimasukkan dalam inventory pembeli.",
+    C: "dimasukkan dalam inventory perusahaan jasa pengangkutan.",
+    D: "tidak satu pun jawaban di atas yang benar"
   },
-  // ── MINGGU 5 ──
-  {
-    week: 5, q: "Perusahaan kimia memproduksi 10.000 liter produk identik setiap hari. Sistem biaya yang paling tepat adalah...",
-    opts: ["Job order costing", "Process costing", "Activity based costing", "Target costing"],
-    ans: 1, exp: "Process costing digunakan untuk perusahaan yang memproduksi produk homogen secara massal dan terus-menerus, seperti perusahaan kimia, semen, atau minuman."
+  correct: "B",
+  explain: "Pada syarat FOB shipping point, hak kepemilikan berpindah ke pembeli sejak barang meninggalkan gudang penjual, sehingga barang dalam perjalanan menjadi bagian dari persediaan pembeli."
+},
+{
+  q: "Pada akhir tahun 2025, perusahaan Ananda memiliki saldo akun berikut:\nOffice supplies = $4.000\nRaw materials = 27.000\nWork-in-process = 59.000\nFinished goods = 92.000\nPrepaid insurance = 6.000\n\nBerapa jumlah inventory yang harus dilaporkan pada Laporan Posisi Keuangan?",
+  options: {
+    A: "$92.000.",
+    B: "$96.000.",
+    C: "$178.000.",
+    D: "$182.000."
   },
-  {
-    week: 5, q: "Metode Weighted Average dalam process costing menghitung biaya per unit ekuivalen dengan cara...",
-    opts: ["Hanya menggunakan biaya periode ini", "Menggabungkan biaya BDP awal dan biaya periode ini, lalu dibagi unit ekuivalen total", "Memisahkan biaya BDP awal dari biaya periode ini", "Menggunakan biaya historis rata-rata 3 bulan"],
-    ans: 1, exp: "Dalam metode Weighted Average, biaya BDP awal digabungkan dengan biaya yang ditambahkan pada periode ini, kemudian dibagi dengan unit ekuivalen total (unit selesai + BDP akhir × %)."
+  correct: "C",
+  explain: "Inventory = Raw materials + Work-in-process + Finished goods = 27.000 + 59.000 + 92.000 = $178.000. Office supplies dan prepaid insurance bukan bagian dari persediaan."
+},
+{
+  q: "Perusahaan Kakanda menjual satu produk dan menggunakan sistem persediaan perpetual. Persediaan awal terdiri dari 10 unit dengan harga $20 per unit. Selama bulan Juli 2025, perusahaan membeli 60 unit dengan harga $20 per unit. Penjualan selama bulan tersebut berjumlah 45 unit dengan harga $43 per unit. Berapa jumlah unit dalam persediaan akhir?",
+  options: {
+    A: "10 unit.",
+    B: "15 unit.",
+    C: "25 unit.",
+    D: "70 unit."
   },
-  {
-    week: 5, q: "Suatu departemen memulai 8.000 unit. Pada akhir periode, 6.000 unit selesai dan 2.000 unit BDP akhir dengan tingkat penyelesaian konversi 60%. Unit ekuivalen untuk konversi adalah...",
-    opts: ["6.000 unit", "7.200 unit", "8.000 unit", "6.800 unit"],
-    ans: 1, exp: "EU Konversi = 6.000 (selesai) + (2.000 × 60%) = 6.000 + 1.200 = 7.200 unit ekuivalen."
+  correct: "C",
+  explain: "Total unit tersedia = 10 + 60 = 70 unit. Persediaan akhir = 70 − 45 (terjual) = 25 unit."
+},
+{
+  q: "Opa Inc menggunakan sistem persediaan periodik. Untuk bulan berjalan, persediaan awal terdiri dari 200 unit dengan harga masing-masing $65. Selama bulan tersebut, perusahaan melakukan dua kali pembelian: 300 unit dengan harga $68 dan 150 unit dengan harga $70. Opa Inc juga menjual 500 unit selama bulan tersebut. Dengan menggunakan metode biaya rata-rata, berapakah jumlah nilai persediaan akhir?",
+  options: {
+    A: "$10.500.",
+    B: "$33.770.",
+    C: "$33.400.",
+    D: "$10.131."
   },
-  {
-    week: 5, q: "Dalam process costing, bahan baku umumnya dimasukkan pada...",
-    opts: ["Akhir proses produksi", "Awal proses produksi (100%)", "Secara merata sepanjang proses", "Hanya saat produk setengah jadi"],
-    ans: 1, exp: "Umumnya bahan baku (raw materials) dimasukkan 100% di awal proses produksi, sementara biaya konversi (TKL + BOP) ditambahkan secara bertahap sepanjang proses."
+  correct: "D",
+  explain: "Total biaya tersedia = (200×65)+(300×68)+(150×70) = 13.000+20.400+10.500 = $43.900, atas 650 unit. Biaya rata-rata/unit ≈ $67,54. Sisa 150 unit (650−500) × $67,54 ≈ $10.131."
+},
+{
+  q: "Berikut adalah data untuk soal no. 21–22:\n\nData PT LARIZZ pada Tahun 2024:\n\t\tCost\t\tRetail\nBeginning inventory\t$49.000\t\t$70.000\nPurchases\t\t224.000\t\t320.000\nFreight-in\t\t6.000\t\t—\nNet markups\t\t—\t\t20.000\nNet markdowns\t\t—\t\t14.000\nSales\t\t\t—\t\t336.000\n\nDari data di atas, Ending inventory at retail sebesar:",
+  options: {
+    A: "$74.000.",
+    B: "$60.000.",
+    C: "$64.000.",
+    D: "$42.000."
   },
-  // ── MINGGU 6 ──
-  {
-    week: 6, q: "Perbedaan utama metode FIFO dengan Weighted Average dalam process costing adalah...",
-    opts: ["FIFO lebih sederhana dihitung", "FIFO memisahkan biaya BDP awal dari biaya periode ini", "WA menghasilkan biaya per unit lebih rendah", "Tidak ada perbedaan signifikan"],
-    ans: 1, exp: "FIFO memisahkan biaya BDP awal dan biaya periode ini sehingga menghasilkan biaya per unit yang lebih mencerminkan biaya periode berjalan. WA menggabungkan keduanya."
+  correct: "B",
+  explain: "Barang tersedia pada nilai retail = 70.000 + 320.000 + 20.000 − 14.000 = $396.000. Ending inventory at retail = 396.000 − 336.000 (sales) = $60.000."
+},
+{
+  q: "Dari data di atas (PT LARIZZ), besarnya Cost to retail ratio jika Perusahaan menerapkan Cost Method adalah:",
+  options: {
+    A: "70%",
+    B: "70,45%",
+    C: "68,05%",
+    D: "71,54%"
   },
-  {
-    week: 6, q: "Dalam metode FIFO, unit ekuivalen BDP awal dihitung berdasarkan...",
-    opts: ["Total tingkat penyelesaian", "Sisa persentase penyelesaian yang belum dikerjakan (100% dikurangi % awal)", "Tingkat penyelesaian penuh (100%)", "Diabaikan sama sekali"],
-    ans: 1, exp: "Dalam FIFO, BDP awal sudah sebagian selesai. Maka EU-nya = BDP Awal × (100% − % selesai periode lalu). Ini merepresentasikan pekerjaan yang masih harus diselesaikan di periode ini."
+  correct: "B",
+  explain: "Cost method (rata-rata) memasukkan net markup DAN net markdown ke penyebut retail. Cost tersedia = 49.000+224.000+6.000 = $279.000. Retail tersedia = 70.000+320.000+20.000−14.000 = $396.000. Rasio = 279.000/396.000 ≈ 70,45%."
+},
+{
+  q: "Roro Inc. memiliki informasi berikut terkait suatu item (Acer-Best) dalam persediaan akhirnya. Acer-Best memiliki cost sebesar $502, harga jual sebesar $568, biaya penyelesaian sebesar $53, dan biaya penjualan sebesar $38. Berapa nilai persediaan Acer-Best dengan penerapan LCNRV?",
+  options: {
+    A: "$515.",
+    B: "$502.",
+    C: "$477.",
+    D: "$530."
   },
-  {
-    week: 6, q: "Transferred-in cost dalam process costing merujuk pada...",
-    opts: ["Biaya bahan baku yang ditransfer dari gudang", "Biaya yang dibawa dari departemen sebelumnya ke departemen berikutnya", "Biaya overhead yang dialihkan antar departemen", "Biaya yang ditransfer ke laporan keuangan"],
-    ans: 1, exp: "Transferred-in cost adalah biaya yang telah terakumulasi di departemen sebelumnya dan ditransfer ke departemen berikutnya. Diperlakukan seperti bahan baku yang dimasukkan 100% di awal."
+  correct: "C",
+  explain: "Net Realizable Value = 568 − 53 − 38 = $477. Karena NRV ($477) lebih rendah dari cost ($502), nilai persediaan yang dilaporkan (lower of cost or NRV) adalah $477."
+},
+{
+  q: "Beta Farm memiliki sapi perah dengan data sebagai berikut:\nCarrying value, January 1, 2024 = $1.176.000\nChange in fair value due to growth and price changes = 365.000\nDecrease in fair value due to harvest = (42.000)\nMilk harvested during 2024 = $54.000\n\nPada Income Statement Beta Farm untuk tahun yang berakhir pada tanggal 31 Desember 2024, berapa jumlah unrealized gain on biological assets yang akan dilaporkan?",
+  options: {
+    A: "$ -0-",
+    B: "$365.000",
+    C: "$323.000",
+    D: "$54.600"
   },
-  {
-    week: 6, q: "BDP awal 1.000 unit (60% selesai), dimulai 4.000 unit, selesai 4.500 unit, BDP akhir 500 unit (40% selesai). EU konversi metode FIFO adalah...",
-    opts: ["4.900 unit", "4.700 unit", "4.500 unit", "5.000 unit"],
-    ans: 0, exp: "EU FIFO = BDP Awal × (100%-60%) + Started & Completed + BDP Akhir × 40% = 1.000×40% + (4.500-1.000) + 500×40% = 400 + 3.500 + 200 = 4.100. Cek ulang: Started&Completed = 4.500-1.000=3.500. EU = 400+3.500+200=4.100. Pilihan terdekat adalah 4.900 (jika WA: 4.500+200=4.700). Catatan: soal ini menguji apakah mahasiswa bisa membedakan FIFO vs WA."
+  correct: "C",
+  explain: "Unrealized gain on biological assets = kenaikan fair value akibat pertumbuhan & perubahan harga dikurangi penurunan fair value akibat panen = 365.000 − 42.000 = $323.000. Nilai susu yang dipanen ($54.000) diakui terpisah sebagai agricultural produce, bukan bagian dari gain aset biologis."
+},
+{
+  q: "Pada tanggal 1 Januari 2024, persediaan barang dagangan PT Grandy adalah $800.000. Selama tahun 2024, PT Grandy membeli barang dagangan senilai $1.600.000 dan mencatat penjualan sebesar $2.000.000. Tingkat laba kotor atas penjualan ini adalah 25%. Berapa persediaan barang dagangan PT Grandy pada tanggal 31 Desember 2024?",
+  options: {
+    A: "$400.000.",
+    B: "$500.000.",
+    C: "$900.000.",
+    D: "$1.500.000."
   },
-  // ── MINGGU 7 ──
-  {
-    week: 7, q: "Normal spoilage dalam job order costing dibebankan ke...",
-    opts: ["Rekening kerugian di laporan laba rugi", "Biaya unit baik (good units) yang dihasilkan", "Biaya overhead umum perusahaan", "Langsung ke HPP penjualan"],
-    ans: 1, exp: "Normal spoilage adalah kerusakan yang tidak terelakkan dan merupakan biaya produksi yang wajar. Biayanya dibebankan ke unit baik yang dihasilkan, sehingga menaikkan HPP per unit baik."
-  },
-  {
-    week: 7, q: "Jika pesanan No.101 menghasilkan 500 unit baik dan 50 unit rusak normal dengan total biaya Rp 11 jt, HPP per unit baik adalah...",
-    opts: ["Rp 20.000", "Rp 22.000", "Rp 20.909", "Rp 18.000"],
-    ans: 0, exp: "Untuk normal spoilage, seluruh biaya dibebankan ke unit baik: Rp 11.000.000 ÷ 500 unit baik = Rp 22.000 per unit. (Pilihan B yang benar: 11.000.000/500 = 22.000). Jawaban B (Rp 22.000)."
-  },
-  {
-    week: 7, q: "Abnormal spoilage berbeda dari normal spoilage karena...",
-    opts: ["Abnormal spoilage adalah kerusakan yang tidak terelakkan", "Abnormal spoilage dibebankan sebagai kerugian di periode berjalan, bukan ke HPP produk baik", "Abnormal spoilage mengurangi BOP aktual", "Tidak ada perbedaan dalam perlakuan akuntansi"],
-    ans: 1, exp: "Abnormal spoilage melebihi batas normal dan tidak seharusnya terjadi dalam operasi yang efisien. Biayanya diakui sebagai kerugian periode berjalan (loss), bukan dibebankan ke unit baik."
-  },
-  {
-    week: 7, q: "Sisa bahan (scrap) yang tidak signifikan dan dapat dikaitkan ke pesanan tertentu, perlakuan akuntansinya adalah...",
-    opts: ["Dr. Kas – Cr. Pendapatan Lain-lain", "Dr. Persediaan Scrap – Cr. BDP (pesanan tersebut)", "Dr. BOP – Cr. Persediaan Scrap", "Dr. HPP – Cr. Persediaan Scrap"],
-    ans: 1, exp: "Scrap yang dapat diatribusikan ke pesanan tertentu mengurangi biaya pesanan tersebut: Dr. Persediaan Scrap, Cr. BDP (Job tertentu). Ini menurunkan HPP pesanan yang bersangkutan."
-  },
-  {
-    week: 7, q: "Biaya pengerjaan ulang (rework) yang bersifat normal dan TIDAK spesifik ke pesanan tertentu, dibebankan ke...",
-    opts: ["Pesanan yang paling mahal", "Overhead Pabrik (BOP)", "Kerugian abnormal rework", "Langsung ke beban periode"],
-    ans: 1, exp: "Normal rework yang umum (tidak spesifik ke satu pesanan) dibebankan ke BOP karena merupakan biaya tidak langsung yang umum terjadi dalam proses produksi secara keseluruhan."
-  },
-  {
-    week: 7, q: "Manakah yang BUKAN termasuk kategori kegagalan produksi (production defects)?",
-    opts: ["Normal spoilage", "Scrap", "Rework", "Work in process"],
-    ans: 3, exp: "Work in Process (BDP/Barang Dalam Proses) adalah unit yang masih dalam tahap produksi, bukan merupakan kegagalan produksi. Kegagalan produksi mencakup: spoilage, rework, dan scrap."
-  },
+  correct: "C",
+  explain: "Metode gross profit: Laba kotor = 25% × 2.000.000 = 500.000, sehingga COGS = 2.000.000 − 500.000 = 1.500.000. Persediaan tersedia = 800.000 + 1.600.000 = 2.400.000. Persediaan akhir = 2.400.000 − 1.500.000 = $900.000."
+}
 ];
 
-// ══════════════════════════════════════
-// DATA SOAL ESSAY
-// ══════════════════════════════════════
-const essays = [
-  {
-    week: 1,
-    q: "Jelaskan perbedaan antara akuntansi keuangan dan akuntansi manajemen dari segi pengguna, standar yang digunakan, fokus waktu, dan jenis laporan yang dihasilkan!",
-    hint: "Buat tabel perbandingan, minimal 4 aspek perbedaan.",
-    answer: `<h4>PANDUAN JAWABAN</h4>
-    <p><strong>Perbandingan Akuntansi Keuangan vs Akuntansi Manajemen:</strong></p>
-    <p><strong>1. Pengguna:</strong> Akuntansi keuangan ditujukan untuk pengguna <em>eksternal</em> (investor, kreditur, pemerintah), sedangkan akuntansi manajemen untuk pengguna <em>internal</em> (manajer, direksi).</p>
-    <p><strong>2. Standar:</strong> Akuntansi keuangan wajib mengikuti standar baku (PSAK/IFRS). Akuntansi manajemen tidak terikat standar tertentu, disesuaikan dengan kebutuhan manajerial.</p>
-    <p><strong>3. Fokus waktu:</strong> Akuntansi keuangan bersifat <em>historis</em> (melaporkan apa yang sudah terjadi). Akuntansi manajemen bersifat <em>forward-looking</em> (perencanaan masa depan, anggaran).</p>
-    <p><strong>4. Jenis laporan:</strong> Akuntansi keuangan menghasilkan laporan baku (neraca, L/R, arus kas). Akuntansi manajemen menghasilkan laporan fleksibel sesuai kebutuhan (laporan biaya, analisis varians, anggaran).</p>
-    <p><strong>5. Frekuensi:</strong> Akuntansi keuangan biasanya tahunan atau kuartalan. Akuntansi manajemen bisa harian, mingguan, atau sesuai kebutuhan.</p>`
-  },
-  {
-    week: 2,
-    q: "PT Maju Jaya memiliki data sebagai berikut: Persediaan bahan baku awal Rp 10 jt, pembelian bahan baku Rp 80 jt, persediaan bahan baku akhir Rp 15 jt, TKL Rp 40 jt, BOP Rp 25 jt, BDP awal Rp 5 jt, BDP akhir Rp 8 jt, persediaan barang jadi awal Rp 20 jt, persediaan barang jadi akhir Rp 12 jt. Hitung: (a) Pemakaian bahan baku, (b) HPP/Harga Pokok Produksi, (c) HPP/Harga Pokok Penjualan!",
-    hint: "Gunakan rumus aliran biaya produksi secara berurutan.",
-    answer: `<h4>PANDUAN JAWABAN</h4>
-    <p><strong>(a) Pemakaian Bahan Baku:</strong><br>
-    = BB Awal + Pembelian − BB Akhir<br>
-    = 10 + 80 − 15 = <strong>Rp 75 juta</strong></p>
-    <p><strong>(b) Harga Pokok Produksi (Manufacturing Cost):</strong><br>
-    = BB Terpakai + TKL + BOP + BDP Awal − BDP Akhir<br>
-    = 75 + 40 + 25 + 5 − 8 = <strong>Rp 137 juta</strong></p>
-    <p><strong>(c) Harga Pokok Penjualan (COGS):</strong><br>
-    = BJ Awal + HPP Produksi − BJ Akhir<br>
-    = 20 + 137 − 12 = <strong>Rp 145 juta</strong></p>`
-  },
-  {
-    week: 3,
-    q: "PT Sinar mengumpulkan data biaya overhead selama 6 bulan: Bulan 1 (1.000 jam, Rp 4,5 jt), Bulan 2 (1.400 jam, Rp 5,3 jt), Bulan 3 (800 jam, Rp 4,1 jt), Bulan 4 (1.200 jam, Rp 4,9 jt), Bulan 5 (600 jam, Rp 3,7 jt), Bulan 6 (1.600 jam, Rp 5,7 jt). Gunakan High-Low Method untuk (a) menentukan tarif variabel, (b) biaya tetap per bulan, dan (c) persamaan biaya!",
-    hint: "Identifikasi dulu titik tertinggi dan terendah berdasarkan volume aktivitas.",
-    answer: `<h4>PANDUAN JAWABAN</h4>
-    <p><strong>Titik tertinggi:</strong> Bulan 6 → 1.600 jam, Rp 5.700.000<br>
-    <strong>Titik terendah:</strong> Bulan 5 → 600 jam, Rp 3.700.000</p>
-    <p><strong>(a) Tarif Variabel:</strong><br>
-    b = (5.700.000 − 3.700.000) ÷ (1.600 − 600)<br>
-    b = 2.000.000 ÷ 1.000 = <strong>Rp 2.000 per jam</strong></p>
-    <p><strong>(b) Biaya Tetap:</strong><br>
-    a = Total Biaya − (b × Volume)<br>
-    a = 5.700.000 − (2.000 × 1.600) = 5.700.000 − 3.200.000 = <strong>Rp 2.500.000 per bulan</strong></p>
-    <p><strong>(c) Persamaan Biaya:</strong><br>
-    Y = 2.500.000 + 2.000X<br>
-    (Y = total biaya, X = jumlah jam kerja)</p>`
-  },
-  {
-    week: 4,
-    q: "CV Karya Indah menerima pesanan No.205. Data biaya: bahan baku langsung Rp 15 jt, jam TKL 200 jam @ Rp 50.000/jam, tarif BOP Rp 30.000/jam TKL. Pesanan menghasilkan 100 unit baik dan 10 unit rusak normal. Hitung: (a) total biaya pesanan, (b) biaya per unit baik!",
-    hint: "Hitung BOP berdasarkan jam TKL aktual. Normal spoilage dibebankan ke unit baik.",
-    answer: `<h4>PANDUAN JAWABAN</h4>
-    <p><strong>(a) Total Biaya Pesanan No.205:</strong><br>
-    BBL = Rp 15.000.000<br>
-    TKL = 200 jam × Rp 50.000 = Rp 10.000.000<br>
-    BOP = 200 jam × Rp 30.000 = Rp 6.000.000<br>
-    <strong>Total = Rp 31.000.000</strong></p>
-    <p><strong>(b) Biaya per Unit Baik:</strong><br>
-    Normal spoilage dibebankan ke unit baik:<br>
-    Biaya per unit baik = Rp 31.000.000 ÷ 100 unit = <strong>Rp 310.000 per unit</strong></p>
-    <p><em>Catatan: 10 unit rusak normal tidak memiliki nilai biaya tersendiri; seluruh biaya diserap oleh 100 unit baik.</em></p>`
-  },
-  {
-    week: 5,
-    q: "Departemen Pencampuran memiliki data: BDP awal 2.000 unit (40% selesai), dimulai 10.000 unit, diselesaikan 9.000 unit, BDP akhir 3.000 unit (70% selesai). Biaya: BDP awal (BB Rp 4 jt, Konversi Rp 1,5 jt), ditambahkan periode ini (BB Rp 20 jt, Konversi Rp 15 jt). Bahan baku 100% di awal. Hitung biaya per unit ekuivalen untuk (a) bahan baku dan (b) konversi menggunakan Weighted Average!",
-    hint: "EU Weighted Average = Unit Selesai + (BDP Akhir × %).",
-    answer: `<h4>PANDUAN JAWABAN — WEIGHTED AVERAGE</h4>
-    <p><strong>Unit Ekuivalen:</strong><br>
-    EU Bahan Baku = 9.000 + (3.000 × 100%) = <strong>12.000 EU</strong><br>
-    EU Konversi   = 9.000 + (3.000 × 70%)  = 9.000 + 2.100 = <strong>11.100 EU</strong></p>
-    <p><strong>Total Biaya (WA = awal + periode):</strong><br>
-    Total BB      = 4.000.000 + 20.000.000 = Rp 24.000.000<br>
-    Total Konversi = 1.500.000 + 15.000.000 = Rp 16.500.000</p>
-    <p><strong>(a) Biaya per EU Bahan Baku:</strong><br>
-    = 24.000.000 ÷ 12.000 = <strong>Rp 2.000 per EU</strong></p>
-    <p><strong>(b) Biaya per EU Konversi:</strong><br>
-    = 16.500.000 ÷ 11.100 ≈ <strong>Rp 1.486,49 per EU</strong></p>`
-  },
-  {
-    week: 6,
-    q: "Menggunakan data yang sama dengan soal Minggu 5 (BDP awal 2.000 unit / 40% selesai, 10.000 unit dimulai, 9.000 selesai, BDP akhir 3.000 / 70% selesai; biaya periode: BB Rp 20 jt, Konversi Rp 15 jt). Hitung biaya per EU untuk konversi menggunakan metode FIFO! Bandingkan hasilnya dengan Weighted Average.",
-    hint: "EU FIFO Konversi = BDP Awal×(1-40%) + (Selesai-BDP Awal) + BDP Akhir×70%.",
-    answer: `<h4>PANDUAN JAWABAN — FIFO</h4>
-    <p><strong>EU Konversi FIFO:</strong><br>
-    = BDP Awal × (100%−40%) + (9.000−2.000) + 3.000×70%<br>
-    = 2.000×60% + 7.000 + 2.100<br>
-    = 1.200 + 7.000 + 2.100 = <strong>10.300 EU</strong></p>
-    <p><strong>Biaya per EU Konversi (FIFO):</strong><br>
-    = Biaya Konversi Periode Ini ÷ EU FIFO<br>
-    = 15.000.000 ÷ 10.300 ≈ <strong>Rp 1.456,31 per EU</strong></p>
-    <p><strong>Perbandingan:</strong><br>
-    Weighted Average: Rp 1.486,49/EU (menggabungkan biaya awal)<br>
-    FIFO: Rp 1.456,31/EU (hanya biaya periode ini)<br>
-    FIFO mencerminkan biaya periode berjalan lebih akurat karena tidak mencampur biaya dari periode lalu.</p>`
-  },
-  {
-    week: 7,
-    q: "PT Keramik Nusantara memproduksi 1.000 unit keramik. Dari total produksi, 50 unit rusak normal dan 30 unit rusak abnormal. Total biaya produksi Rp 38 jt. Keramik rusak dapat dijual sebagai cacat seharga Rp 20.000/unit. Hitung: (a) nilai NRV produk rusak, (b) biaya yang dibebankan ke unit baik (termasuk normal spoilage), dan (c) kerugian abnormal spoilage!",
-    hint: "Normal spoilage → dibebankan ke unit baik. Abnormal spoilage → kerugian periode.",
-    answer: `<h4>PANDUAN JAWABAN</h4>
-    <p><strong>Unit baik = 1.000 − 50 (normal) − 30 (abnormal) = 920 unit</strong></p>
-    <p><strong>(a) NRV Produk Rusak:</strong><br>
-    NRV Normal Spoilage   = 50 × Rp 20.000 = Rp 1.000.000<br>
-    NRV Abnormal Spoilage = 30 × Rp 20.000 = Rp 600.000</p>
-    <p><strong>(b) Biaya per unit produksi awal:</strong><br>
-    = Rp 38.000.000 ÷ 1.000 unit = Rp 38.000/unit</p>
-    <p>Biaya normal spoilage sebelum NRV = 50 × Rp 38.000 = Rp 1.900.000<br>
-    Biaya bersih normal spoilage (setelah NRV) = 1.900.000 − 1.000.000 = Rp 900.000<br>
-    Biaya diserap 920 unit baik = (920 × 38.000) + 900.000 = 34.960.000 + 900.000 = <strong>Rp 35.860.000</strong><br>
-    HPP per unit baik = 35.860.000 ÷ 920 ≈ <strong>Rp 38.978 per unit</strong></p>
-    <p><strong>(c) Kerugian Abnormal Spoilage:</strong><br>
-    Biaya abnormal = 30 × Rp 38.000 = Rp 1.140.000<br>
-    NRV abnormal = Rp 600.000<br>
-    Kerugian bersih = 1.140.000 − 600.000 = <strong>Rp 540.000</strong></p>`
-  },
-];
+const root = document.getElementById('quizRoot');
+const scoreCountEl = document.getElementById('scoreCount');
+const answeredCountEl = document.getElementById('answeredCount');
+const finalBanner = document.getElementById('finalBanner');
+const finalScore = document.getElementById('finalScore');
 
-// ══════════════════════════════════════
-// RENDER QUIZ
-// ══════════════════════════════════════
-let answered = 0, correct = 0;
+let state = QUESTIONS.map(() => ({answered:false, selected:null}));
 
-function renderQuiz() {
-  const container = document.getElementById('questions-container');
-  container.innerHTML = '';
-  answered = 0; correct = 0;
-  updateStats();
+function render(){
+  root.innerHTML = '';
+  QUESTIONS.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'question';
 
-  questions.forEach((q, qi) => {
-    const block = document.createElement('div');
-    block.className = 'question-block';
-    block.id = `qblock-${qi}`;
+    const num = document.createElement('div');
+    num.className = 'qnum';
+    num.textContent = 'SOAL NO. ' + (idx+1) + ' / 25';
+    card.appendChild(num);
 
-    const opts = q.opts.map((o, oi) => `
-      <button class="option-btn" onclick="selectAnswer(${qi}, ${oi})" id="opt-${qi}-${oi}">
-        <span class="opt-letter">${String.fromCharCode(65+oi)}.</span>
-        <span>${o}</span>
-      </button>`).join('');
+    const qt = document.createElement('div');
+    qt.className = 'qtext';
+    qt.textContent = item.q;
+    card.appendChild(qt);
 
-    block.innerHTML = `
-      <div class="q-meta">
-        <span class="q-num">Q${String(qi+1).padStart(2,'0')}</span>
-        <span class="q-week">Minggu ${q.week}</span>
-      </div>
-      <div class="q-text">${q.q}</div>
-      <div class="options">${opts}</div>
-      <div class="explanation" id="exp-${qi}">${q.exp}</div>
-    `;
-    container.appendChild(block);
+    const opts = document.createElement('div');
+    opts.className = 'options';
+
+    Object.entries(item.options).forEach(([letter, text]) => {
+      const opt = document.createElement('div');
+      opt.className = 'option';
+      opt.innerHTML = '<span class="letter">'+letter+'</span><span>'+text+'</span>';
+      opt.addEventListener('click', () => selectAnswer(idx, letter));
+      opts.appendChild(opt);
+    });
+
+    card.appendChild(opts);
+
+    const resultRow = document.createElement('div');
+    resultRow.className = 'result-row';
+    resultRow.id = 'result-'+idx;
+    card.appendChild(resultRow);
+
+    root.appendChild(card);
+
+    if(state[idx].answered){
+      markCard(idx);
+    }
   });
+  updateScore();
 }
 
-function selectAnswer(qi, chosen) {
-  const q = questions[qi];
-  const block = document.getElementById(`qblock-${qi}`);
-  const expDiv = document.getElementById(`exp-${qi}`);
-
-  // Disable all buttons for this question
-  for (let i = 0; i < q.opts.length; i++) {
-    const btn = document.getElementById(`opt-${qi}-${i}`);
-    btn.disabled = true;
-    if (i === q.ans) btn.classList.add('correct');
-    if (i === chosen && chosen !== q.ans) btn.classList.add('wrong');
-  }
-
-  const isCorrect = chosen === q.ans;
-  expDiv.classList.add('show');
-  if (!isCorrect) expDiv.classList.add('wrong-exp');
-
-  block.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
-
-  answered++;
-  if (isCorrect) correct++;
-  updateStats();
+function selectAnswer(idx, letter){
+  if(state[idx].answered) return;
+  state[idx].answered = true;
+  state[idx].selected = letter;
+  markCard(idx);
+  updateScore();
 }
 
-function updateStats() {
-  document.getElementById('answered-count').textContent = answered;
-  document.getElementById('correct-count').textContent = correct;
-  const pct = (answered / questions.length) * 100;
-  document.getElementById('progress-bar').style.width = pct + '%';
-}
+function markCard(idx){
+  const cards = root.children;
+  const card = cards[idx];
+  const optionEls = card.querySelectorAll('.option');
+  const item = QUESTIONS[idx];
+  const selected = state[idx].selected;
 
-function showScore() {
-  const pct = Math.round((correct / questions.length) * 100);
-  const scoreDiv = document.getElementById('score-display');
-  document.getElementById('final-score').textContent = correct + '/' + questions.length;
-  let label = '';
-  if (pct >= 80) label = '🎉 Sangat Baik! Siap UTS!';
-  else if (pct >= 65) label = '👍 Cukup Baik, perlu sedikit review.';
-  else label = '📚 Perlu belajar lebih intensif.';
-  document.getElementById('score-label').textContent = `Nilai: ${pct} — ${label}`;
-  scoreDiv.style.display = 'block';
-  scoreDiv.scrollIntoView({ behavior: 'smooth' });
-}
-
-function resetQuiz() {
-  document.getElementById('score-display').style.display = 'none';
-  renderQuiz();
-}
-
-// ══════════════════════════════════════
-// RENDER ESSAY
-// ══════════════════════════════════════
-function renderEssay() {
-  const container = document.getElementById('essay-container');
-  container.innerHTML = '';
-  essays.forEach((e, i) => {
-    const block = document.createElement('div');
-    block.className = 'essay-block';
-    block.innerHTML = `
-      <span class="essay-num">ESSAY ${i+1} · MINGGU ${e.week}</span>
-      <div class="essay-q">${e.q}</div>
-      <div class="essay-hint">💡 Petunjuk: ${e.hint}</div>
-      <button class="btn-toggle" onclick="toggleAnswer(${i})">Lihat Panduan Jawaban</button>
-      <div class="essay-answer" id="essay-ans-${i}">${e.answer}</div>
-    `;
-    container.appendChild(block);
+  optionEls.forEach(opt => {
+    const letter = opt.querySelector('.letter').textContent;
+    opt.classList.add('disabled');
+    if(letter === item.correct){
+      opt.classList.add('correct');
+    } else if(letter === selected){
+      opt.classList.add('wrong');
+    }
   });
+
+  const resultRow = card.querySelector('.result-row');
+  resultRow.style.display = 'flex';
+  const isCorrect = selected === item.correct;
+  resultRow.innerHTML =
+    '<span class="stamp '+(isCorrect ? 'benar' : 'salah')+'">'+(isCorrect ? 'Benar' : 'Kurang tepat')+'</span>'+
+    '<span class="explain" style="display:block;">Jawaban yang tepat: <b>'+item.correct+'</b>. '+item.explain+'</span>';
 }
 
-function toggleAnswer(i) {
-  const ans = document.getElementById(`essay-ans-${i}`);
-  const btn = ans.previousElementSibling;
-  if (ans.classList.contains('show')) {
-    ans.classList.remove('show');
-    btn.textContent = 'Lihat Panduan Jawaban';
+function updateScore(){
+  const answered = state.filter(s => s.answered);
+  const correct = answered.filter((s,i) => s.selected === QUESTIONS[state.indexOf(s)]?.correct);
+  let correctCount = 0;
+  state.forEach((s, idx) => {
+    if(s.answered && s.selected === QUESTIONS[idx].correct) correctCount++;
+  });
+  scoreCountEl.textContent = correctCount;
+  answeredCountEl.textContent = answered.length;
+
+  if(answered.length === QUESTIONS.length){
+    finalBanner.style.display = 'block';
+    finalScore.textContent = 'Skor akhir: ' + correctCount + ' / ' + QUESTIONS.length +
+      ' (' + Math.round(correctCount/QUESTIONS.length*100) + '%)';
   } else {
-    ans.classList.add('show');
-    btn.textContent = 'Sembunyikan Jawaban';
+    finalBanner.style.display = 'none';
   }
 }
 
-// ══════════════════════════════════════
-// TAB NAVIGATION
-// ══════════════════════════════════════
-function showTab(id) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.getElementById('tab-' + id).classList.add('active');
-  document.querySelectorAll('#main-nav button').forEach((btn, i) => {
-    btn.classList.remove('active');
+document.getElementById('revealAllBtn').addEventListener('click', () => {
+  state.forEach((s, idx) => {
+    if(!s.answered){
+      s.answered = true;
+      s.selected = null; // no selection made, just reveal
+    }
   });
-  const navBtns = document.querySelectorAll('#main-nav button');
-  const mapping = {overview:0,w1:1,w2:2,w3:3,w4:4,w5:5,w6:6,w7:7,quiz:8,essay:9};
-  if (mapping[id] !== undefined) navBtns[mapping[id]].classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+  render();
+});
 
-// ══════════════════════════════════════
-// INIT
-// ══════════════════════════════════════
-renderQuiz();
-renderEssay();
+document.getElementById('resetBtn').addEventListener('click', () => {
+  state = QUESTIONS.map(() => ({answered:false, selected:null}));
+  render();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+render();
 </script>
 </body>
 </html>
